@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { boot } from "@/content/site";
+import { boot } from "@/content/ui";
 import { useBoot } from "./Providers";
 
 /** How long the checks take to run, in ms. Any key or click skips ahead. */

@@ -1,0 +1,601 @@
+{
+  "meta": {
+    "lang": "vi",
+    "updated": "28/11/2026",
+    "title": "Nguyễn Hoàng Đạt (Nox) — Kỹ sư Nhúng & IoT",
+    "description": "Portfolio của Nguyễn Hoàng Đạt (Nox): kỹ sư Nhúng & IoT làm được trọn chuỗi phần cứng, firmware, bảo mật, backend và AI."
+  },
+
+  "profile": {
+    "name": "Nguyễn Hoàng Đạt",
+    "nickname": "Nox",
+    "displayName": "Nguyễn Hoàng Đạt (Nox)",
+    "nameLines": ["Nguyễn", "Hoàng Đạt"],
+    "monogram": "NOX",
+    "headline": "Kỹ sư Nhúng & IoT · từ phần cứng đến AI",
+    "tagline": "Mình vẽ mạch, viết firmware, bảo mật kết nối và đưa AI vào thiết bị thật.",
+    "summary": "Mình làm Nhúng & IoT trọn chuỗi: PCB, firmware ESP32/nRF52840, bảo mật mTLS, backend và AI Agent.",
+    "positioning": "Kỹ sư nhúng hiểu cả phần mềm và AI, đưa sản phẩm đi từ bo mạch đến người dùng, an toàn ngay từ thiết kế.",
+    "bioShort": "Mình là Nguyễn Hoàng Đạt (Nox), sinh viên năm 4 ngành Điện tử – Viễn thông tại Học viện Kỹ thuật Mật mã. Mình làm Nhúng & IoT trọn chuỗi: PCB, firmware ESP32/nRF52840, bảo mật mTLS, backend và AI Agent. Mình đã làm việc tại AUTOHIGHTECH, VNATECH, VinUni-Illinois Smart Health Center và hai lần đạt giải Nghiên cứu khoa học sinh viên cấp Học viện.",
+    "bio": [
+      "Mình là Nguyễn Hoàng Đạt. Mình là sinh viên năm 4 ngành Điện tử – Viễn thông tại Học viện Kỹ thuật Mật mã, chuyên sâu Hệ thống nhúng và Điều khiển tự động. Song song, mình theo track AI Infrastructure của chương trình AI20K (VinUni).",
+      "Năm 2026, mình viết firmware nRF52840 + LVGL cho thiết bị EasyScan (giao tiếp ECU qua K-Line) tại AUTOHIGHTECH. Sau đó mình xây hệ thống cửa tự động và chấm công bằng Go, MQTT, PostgreSQL tại VNATECH. Gần nhất, tại VinUni-Illinois Smart Health Center, mình phát triển AI agent và API lâm sàng cho bệnh án điện tử trên OpenMRS.",
+      "Thế mạnh của mình là nối các tầng với nhau. Mình tự thiết kế PCB, viết firmware ESP-IDF/FreeRTOS, bảo mật kết nối bằng mTLS, dựng backend và đưa AI vào hệ thống. Đồ án tốt nghiệp của mình, một nền tảng nhà thông minh bảo mật, đi trọn chuỗi đó.",
+      "Mình hai lần đạt giải Nghiên cứu khoa học sinh viên cấp Học viện và giải Nhì Robocon cấp Học viện 2024. Mục tiêu của mình là xây sản phẩm AI và IoT giải quyết bài toán thật, mang lại giá trị cho người dùng."
+    ],
+    "goal": "Mục tiêu của mình là xây sản phẩm AI và IoT giải quyết bài toán thật, mang lại giá trị cho người dùng.",
+    "status": "Sẵn sàng nhận việc",
+    "location": "Việt Nam",
+    "timeZone": "Asia/Ho_Chi_Minh",
+    "utc": "GMT+7",
+    "avatar": "",
+    "coreStack": ["ESP32", "nRF52840", "FreeRTOS", "LVGL", "mTLS", "Go", "Next.js","RAG","LangGraph"],
+    "facts": [
+      { "label": "Học vấn", "value": "Năm 4 · Điện tử – Viễn thông", "detail": "Học viện Kỹ thuật Mật mã" },
+      { "label": "Chương trình", "value": "AI20K · VinUni", "detail": "Track AI Infrastructure" },
+      { "label": "Kinh nghiệm 2026", "value": "3 vị trí", "detail": "AUTOHIGHTECH · VNATECH · VISHC" },
+      { "label": "Giải thưởng", "value": "2 giải NCKH cấp Học viện", "detail": "Giải Nhì Robocon cấp Học viện 2024" }
+    ]
+  },
+
+  "contact": {
+    "email": "",
+    "github": "",
+    "linkedin": "",
+    "website": "",
+    "cvVi": "",
+    "cvEn": "",
+    "workMode": ""
+  },
+
+  "highlights": [
+    "Recall@8 = 1,0 · HRGenie",
+    "≈270 test case + golden dataset",
+    "mTLS · HMAC 2 lớp",
+    "Firmware ≤ 1/2 flash nRF52840",
+    "2 giải NCKH cấp Học viện",
+    "Giải Nhì Robocon 2024",
+    "TOEIC 510"
+  ],
+
+  "strengths": [
+    {
+      "title": "Làm trọn chuỗi phần cứng – phần mềm",
+      "body": "Tự thiết kế PCB quanh ESP32-S3, viết firmware ESP-IDF/FreeRTOS, rồi nối lên backend, web và app di động.",
+      "evidence": "Đồ án nhà thông minh DT060207"
+    },
+    {
+      "title": "Bảo mật là nền, không phải phần thêm",
+      "body": "Đã làm mTLS và PKI cho IoT, FIDO2/WebAuthn trên vi điều khiển ARM, tăng tốc ChaCha20 trên FPGA.",
+      "evidence": "USB Token (đề tài NCKH), nhà thông minh, ChaCha20"
+    },
+    {
+      "title": "AI có kiểm chứng",
+      "body": "RAG tự từ chối khi thiếu bằng chứng, agent chỉ đọc có liên kết nguồn, lệnh nhạy cảm phải có người xác nhận.",
+      "evidence": "HRGenie, AI agent ở VISHC, AI Agent nhà thông minh"
+    },
+    {
+      "title": "Hệ thống hóa và viết tài liệu tốt",
+      "body": "Đặc tả hệ thống 16 mục, khoảng 270 test case kèm golden dataset, báo cáo thực tập, nhiều bộ tài liệu tự học.",
+      "evidence": "HRGenie, VNATECH"
+    }
+  ],
+
+  "layers": {
+    "title": "Dự án phủ đủ 6 tầng, từ vi mạch đến AI",
+    "caption": "Trái sang phải: từ silicon đến người dùng. Mỗi tầng tính theo phần việc đã mô tả ở các dự án.",
+    "columns": [
+      { "name": "Vi mạch / FPGA", "short": "Vi mạch" },
+      { "name": "Phần cứng / PCB", "short": "PCB" },
+      { "name": "Firmware / RTOS", "short": "Firmware" },
+      { "name": "Kết nối / bảo mật", "short": "Bảo mật" },
+      { "name": "Backend / web, app", "short": "Backend" },
+      { "name": "AI / dữ liệu", "short": "AI" }
+    ],
+    "rows": [
+      { "label": "Nhà thông minh (đồ án)", "cells": [0, 1, 1, 1, 1, 1] },
+      { "label": "HRGenie (RAG)", "cells": [0, 0, 0, 0, 1, 1] },
+      { "label": "AI agent EHR (VISHC)", "cells": [0, 0, 0, 0, 1, 1] },
+      { "label": "Cửa tự động (VNATECH)", "cells": [0, 0, 0, 1, 1, 0] },
+      { "label": "EasyScan (AUTOHIGHTECH)", "cells": [0, 0, 1, 1, 0, 0] },
+      { "label": "USB Token FIDO2", "cells": [0, 0, 1, 1, 0, 0] },
+      { "label": "Đồng hồ thông minh", "cells": [0, 1, 1, 1, 0, 0] },
+      { "label": "Chống giả mạo khuôn mặt", "cells": [0, 0, 0, 0, 0, 1] },
+      { "label": "Phát hiện gian lận", "cells": [0, 0, 0, 0, 1, 1] },
+      { "label": "ChaCha20 trên FPGA", "cells": [1, 0, 1, 1, 0, 0] },
+      { "label": "Standard cell 45 nm", "cells": [1, 0, 0, 0, 0, 0] }
+    ]
+  },
+
+  "skills": {
+    "layers": [
+      {
+        "part": "U1",
+        "name": "Vi mạch / FPGA",
+        "pins": ["Cadence Virtuoso", "Calibre DRC/LVS", "FreePDK45", "VHDL", "RTL · tổng hợp", "Vivado / Vitis", "MicroBlaze", "AXI4-Lite"],
+        "usedIn": "Thư viện standard cell, ChaCha20 FPGA"
+      },
+      {
+        "part": "U2",
+        "name": "Phần cứng / PCB",
+        "pins": ["KiCad", "Altium (PCB 2 lớp)", "Đọc datasheet", "Đọc schematic", "Hàn lắp", "Logic analyzer", "ESP32-S3 · ESP32-CAM", "nRF52840 · STM32"],
+        "usedIn": "Node phòng khách, đồng hồ thông minh, EasyScan, USB Token"
+      },
+      {
+        "part": "U3",
+        "name": "Firmware / RTOS",
+        "pins": ["C / C++", "ESP-IDF", "FreeRTOS", "Nordic S140", "STM32 HAL", "LVGL v6/v7", "CMake · ARM GCC", "J-Link"],
+        "usedIn": "Nhà thông minh, EasyScan, USB Token"
+      },
+      {
+        "part": "U4",
+        "name": "Kết nối / bảo mật",
+        "pins": ["UART · I2C · SPI · I2S", "K-Line · RS485/Modbus", "BLE · ESP-NOW", "MQTT · LoRa", "TLS/mTLS · PKI", "FIDO2 / WebAuthn", "HMAC · ACL/RBAC", "CPA trên AES-128"],
+        "usedIn": "Nhà thông minh, EasyScan, USB Token, ChaCha20 FPGA"
+      },
+      {
+        "part": "U5",
+        "name": "Backend / web, app",
+        "pins": ["Go (Gin)", "NestJS", "Express 5 · FastAPI", "Java (OpenMRS)", "Next.js · React", "Flutter", "PostgreSQL · Redis", "Docker · Grafana"],
+        "usedIn": "Cửa tự động, HRGenie, nhà thông minh, VISHC"
+      },
+      {
+        "part": "U6",
+        "name": "AI / dữ liệu",
+        "pins": ["Python", "RAG · rerank", "LangGraph", "AI Agent · HITL", "Golden dataset", "TensorFlow / Keras", "MobileNetV2", "MediaPipe · OpenCV"],
+        "usedIn": "HRGenie, VISHC, AI Agent nhà thông minh, chống giả mạo khuôn mặt, phát hiện gian lận"
+      }
+    ],
+    "groups": [
+      { "name": "Ngôn ngữ lập trình", "items": "C/C++, Python, Go, TypeScript/JavaScript, Java, VHDL", "usedIn": "Các dự án bên dưới" },
+      { "name": "Vi điều khiển", "items": "ESP32, ESP32-S3, ESP32-CAM, nRF52840, STM32 (ARM Cortex-M), Raspberry Pi", "usedIn": "EasyScan, nhà thông minh, USB Token, đồng hồ thông minh" },
+      { "name": "Firmware và RTOS", "items": "ESP-IDF, FreeRTOS, Nordic SoftDevice S140, STM32CubeIDE/HAL, Arduino; build bằng CMake, Ninja, ARM GCC; nạp và debug bằng J-Link", "usedIn": "Nhà thông minh (chuyển từ Arduino sang ESP-IDF), EasyScan, USB Token" },
+      { "name": "Giao diện nhúng", "items": "LVGL v6/v7, màn 480 × 320 điều khiển bằng nút bấm, màn SPI ILI9488 + cảm ứng XPT2046, buffer hiển thị trên PSRAM", "usedIn": "EasyScan, node phòng khách" },
+      { "name": "Giao tiếp và giao thức", "items": "UART, I2C, SPI, I2S, K-Line, BLE, ESP-NOW, Wi-Fi, MQTT, HTTP/REST; RS485/Modbus RTU, LoRa", "usedIn": "EasyScan, nhà thông minh, cửa tự động" },
+      { "name": "Phần cứng và PCB", "items": "KiCad, Altium Designer (PCB 2 lớp), đọc datasheet và schematic, hàn lắp, logic analyzer", "usedIn": "Node phòng khách, đồng hồ thông minh" },
+      { "name": "Bảo mật", "items": "TLS/mTLS, PKI và cấp chứng chỉ thiết bị, HMAC, ACL/RBAC, FIDO2/WebAuthn, mật mã khóa công khai trên MCU, ChaCha20 (RFC 8439), tấn công kênh kề CPA trên AES-128", "usedIn": "Nhà thông minh, USB Token, ChaCha20 FPGA" },
+      { "name": "Vi mạch và FPGA", "items": "Cadence Virtuoso, Calibre DRC/LVS, FreePDK45, Vivado/Vitis, MicroBlaze, AXI4-Lite", "usedIn": "Thư viện standard cell, ChaCha20 FPGA" },
+      { "name": "Backend", "items": "Go (Gin), NestJS, Express 5, FastAPI, Java (OpenMRS), REST API, xác thực session/cookie", "usedIn": "Cửa tự động, HRGenie, nhà thông minh, VISHC" },
+      { "name": "Frontend và app", "items": "Next.js, React + Vite, PWA, Flutter", "usedIn": "HRGenie, cửa tự động, nhà thông minh, website portfolio" },
+      { "name": "Cơ sở dữ liệu", "items": "PostgreSQL (pgvector), MongoDB, Redis, MySQL", "usedIn": "Cửa tự động, HRGenie, website portfolio, nhà thông minh" },
+      { "name": "AI và LLM", "items": "RAG (hybrid retrieval, rerank, trích dẫn), LangGraph, LangChain, AI Agent tool-calling, human-in-the-loop, đánh giá bằng golden dataset", "usedIn": "HRGenie, VISHC, AI Agent nhà thông minh, phát hiện gian lận" },
+      { "name": "Machine learning và thị giác máy", "items": "TensorFlow/Keras, MobileNetV2 (transfer learning), MediaPipe, OpenCV, Google Colab", "usedIn": "Chống giả mạo khuôn mặt, phát hiện gian lận" },
+      { "name": "Công cụ và triển khai", "items": "Git, GitLab, Docker, Docker Compose, Prometheus/Grafana", "usedIn": "Cửa tự động, HRGenie" },
+      { "name": "Phân tích và tài liệu", "items": "Đặc tả hệ thống, tài liệu BA, test case và golden dataset, báo cáo kỹ thuật", "usedIn": "HRGenie, VNATECH, tài liệu BA" }
+    ],
+    "learning": [
+      "Quản trị Linux server (SSH, Nginx, systemd)",
+      "CI/CD với GitHub Actions và GitLab CI",
+      "Model serving, MLOps và observability (track AI Infrastructure)",
+      "FreeRTOS chuyên sâu (khóa RTOS 5 chương)",
+      "EDA back-end mã nguồn mở LibreLane + GF180MCU"
+    ],
+    "languages": [
+      "Tiếng Anh TOEIC 510 (04/2026)",
+      "Đọc hiểu tốt tài liệu kỹ thuật (datasheet, RFC, documentation)"
+    ],
+    "soft": [
+      "Dẫn dắt nhóm (Tech Lead nhóm 4 người ở HRGenie)",
+      "Phân tích và giải quyết vấn đề",
+      "Làm việc nhóm và độc lập",
+      "Tự học từ tài liệu gốc",
+      "Ứng dụng công cụ AI vào công việc"
+    ]
+  },
+
+  "experience": [
+    {
+      "id": "vishc",
+      "org": "VinUni-Illinois Smart Health Center (VISHC)",
+      "role": "Thực tập sinh AI Engineer",
+      "period": "09/2026 – 10/2026",
+      "stack": ["OpenMRS 3", "Java", "AI Agent", "LLM"],
+      "points": [
+        "Phát triển AI agent chỉ đọc cho EHR-VinSHC: tóm tắt hồ sơ bệnh án có liên kết về nguồn, truy xuất tài liệu.",
+        "Xây agent tư vấn lối sống cho ứng dụng phòng ngừa đột quỵ của Bệnh viện Bạch Mai.",
+        "Xây API lâm sàng trên OpenMRS (Java): phiếu khám, chẩn đoán, dị ứng, kê đơn; mọi thay đổi được ghi audit trong cùng transaction.",
+        "Viết tài liệu dự án EHR-VinSHC, nền tảng bệnh án điện tử mã nguồn mở cho phòng khám nhỏ và bệnh viện tuyến dưới: ưu thế mã nguồn mở, tầm ảnh hưởng, quy trình dùng dữ liệu y tế cho nghiên cứu theo Luật Bảo vệ dữ liệu cá nhân 2025."
+      ],
+      "context": "Bối cảnh: nhóm lên kế hoạch MVP-1 “Lõi lâm sàng” và MVP-2 “Vận hành phòng khám”, thí điểm trước ở phòng khám tư nhân."
+    },
+    {
+      "id": "vnatech",
+      "org": "VNATECH",
+      "orgFull": "CTCP Phát triển và Chuyển giao Công nghệ Việt Nam",
+      "role": "Thực tập sinh IoT",
+      "period": "05/2026",
+      "project": "Cửa tự động, kiểm soát ra vào và chấm công",
+      "stack": ["Go (Gin)", "PostgreSQL 17", "React + Vite", "MQTT (Mosquitto)", "Face++ API", "Docker Compose", "GitLab"],
+      "points": [
+        "Xây hệ thống kiểm soát ra vào và chấm công đa phương thức: khuôn mặt, RFID, vân tay, hẹn giờ đóng/mở cửa.",
+        "Viết backend Go/Gin cho check-in/check-out, xác thực, điều khiển cửa và ghi log; thiết kế CSDL PostgreSQL 12 bảng cho người dùng, thiết bị, ca làm, lịch sử ra vào, khung giờ truy cập.",
+        "Xây gateway thiết bị biên bằng Go, giao tiếp thiết bị qua MQTT (Mosquitto); tích hợp Face++ để nhận diện khuôn mặt.",
+        "So sánh JWT với session/cookie rồi chọn session + cookie HttpOnly cho trang quản trị; phân loại endpoint theo kiểu xác thực (admin, superadmin, khóa thiết bị, public).",
+        "Làm dashboard React + Vite: quản lý người dùng, trạng thái cửa, tra cứu log, thống kê chấm công bằng biểu đồ.",
+        "Xử lý các tình huống truy cập hợp lệ, xác thực thất bại, truy cập ngoài giờ, lưu ảnh; đóng gói Docker Compose, chạy dạng service trên Windows và Linux.",
+        "Viết tài liệu kỹ thuật và báo cáo thực tập về kiến trúc, luồng dữ liệu, cách triển khai."
+      ],
+      "note": "Phạm vi: thiết bị ở mức mô phỏng, chưa chạy trên phần cứng thật."
+    },
+    {
+      "id": "autohightech",
+      "org": "AUTOHIGHTECH",
+      "role": "Embedded Software Engineer",
+      "period": "04/2026",
+      "project": "EasyScan / ScanBox",
+      "stack": ["nRF52840", "Nordic SoftDevice S140", "C", "LVGL v6", "BLE", "K-Line"],
+      "points": [
+        "Phát triển firmware và giao diện cho thiết bị chẩn đoán: màn hình 480 × 320, LVGL, điều khiển bằng 4 nút bấm vật lý.",
+        "Xây chức năng tra cứu mã lỗi DTC offline (Honda, Yamaha, Vespa) và tra cứu FOB theo xe hoặc theo mã FOB.",
+        "Nghiên cứu và đưa thư viện đồ họa LVGL v6 lên vi điều khiển nRF52840.",
+        "Giữ firmware build trong giới hạn 1/2 dung lượng flash của nRF52840.",
+        "Gửi dữ liệu tới ECU qua giao thức K-Line."
+      ]
+    }
+  ],
+
+  "projects": [
+    {
+      "slug": "smart-home",
+      "title": "Nền tảng nhà thông minh IoT bảo mật",
+      "subtitle": "Đồ án tốt nghiệp DT060207",
+      "badge": "Đồ án tốt nghiệp",
+      "kind": "thesis",
+      "period": "07/2026 – nay",
+      "status": "Đang thực hiện",
+      "role": "Thiết kế hệ thống, phần cứng, firmware, backend, AI",
+      "tags": ["Nhúng", "IoT", "Bảo mật", "AI", "Fullstack"],
+      "stack": ["ESP32-S3", "ESP32-CAM", "ESP-IDF", "FreeRTOS", "LVGL", "ESP-NOW", "MQTT/Mosquitto", "TLS/mTLS", "Express 5 + TypeScript", "PostgreSQL 16", "Next.js", "Flutter", "Python/FastAPI"],
+      "flow": ["Node ESP32-S3", "Gateway", "MQTT mTLS", "Backend", "App · AI"],
+      "duplex": true,
+      "summary": "Nhà thông minh thương mại phải vừa dễ dùng vừa an toàn: thiết bị cần được xác thực, lệnh không bị giả mạo, người dùng ra lệnh tự nhiên bằng tiếng Việt.",
+      "problem": "Nhà thông minh thương mại phải vừa dễ dùng vừa an toàn: thiết bị cần được xác thực, lệnh không bị giả mạo, người dùng ra lệnh tự nhiên bằng tiếng Việt.",
+      "architecture": "Mọi thiết bị đi qua gateway; gateway lên máy chủ bằng MQTT TLS và HMAC. Node phòng khách và node camera chỉ nói chuyện với gateway qua ESP-NOW; gateway là điểm duy nhất ra máy chủ, qua MQTT TLS xác thực hai chiều và HMAC 2 lớp. Dữ liệu cảm biến đi lên, lệnh đi xuống.",
+      "contributions": [
+        "Tự thiết kế PCB node phòng khách quanh module ESP32-S3 có PSRAM, nạp qua CP2102: màn 3.5 inch ILI9488 cảm ứng XPT2046 chạy LVGL, cảm biến SHT31 và quang trở, 2 kênh relay 12V Hongfa HF46F cho đèn và quạt, rèm kéo bằng động cơ bước 28BYJ-48 + ULN2003.",
+        "Đưa âm thanh qua I2S: mic INMP441 và loa qua ampli NS4168, hướng tới nhận lệnh bằng từ khóa (keyword spotting).",
+        "Gateway Waveshare ESP32-S3-Touch-LCD-4.3B-BOX nhận dữ liệu từ node phòng khách và node ESP32-CAM qua ESP-NOW; firmware chuyển từ Arduino sang ESP-IDF/FreeRTOS.",
+        "Bảo mật nhiều lớp: PKI riêng, MQTT trên TLS xác thực hai chiều (mTLS) với chứng chỉ cấp cho từng thiết bị, HMAC 2 lớp cho bản tin, ACL theo topic, RBAC 3 vai trò ở cả API và broker, nhật ký kiểm toán.",
+        "Phần mềm: backend Express 5 + TypeScript trên PostgreSQL 16 (chuyển từ MySQL), dashboard Next.js cho Admin/Operator và cổng khách hàng, app di động Flutter, AI agent Python/FastAPI. Giao tiếp firmware – backend – frontend được chuẩn hóa bằng contract AsyncAPI/OpenAPI.",
+        "Mô hình thương mại: Operator tạo sẵn nhà và bộ kit, khách hàng nhận quyền bằng mã QR rồi chỉ dùng app di động.",
+        "AI Agent hiểu lệnh tiếng Việt tự nhiên (ví dụ “tối nay có khách, chuẩn bị phòng khách”), tự lập kế hoạch thao tác; lệnh nhạy cảm phải được người dùng xác nhận.",
+        "Tái cấu trúc repo theo chuẩn production: backend và frontend tổ chức theo modules → features."
+      ],
+      "note": "Hướng AI Agent đang chờ giảng viên duyệt, thay cho module “học thói quen” ban đầu.",
+      "featured": true
+    },
+    {
+      "slug": "easyscan",
+      "title": "EasyScan / ScanBox",
+      "subtitle": "Firmware và giao diện cho thiết bị chẩn đoán",
+      "badge": "AUTOHIGHTECH",
+      "kind": "work",
+      "period": "04/2026",
+      "role": "Embedded Software Engineer, AUTOHIGHTECH",
+      "tags": ["Nhúng"],
+      "stack": ["nRF52840", "Nordic SoftDevice S140", "C", "LVGL", "BLE"],
+      "tools": ["VS Code", "CMake", "Ninja", "ARM GCC", "J-Link"],
+      "flow": ["4 nút bấm", "nRF52840 + LVGL", "K-Line", "ECU"],
+      "summary": "Phát triển firmware và giao diện cho thiết bị chẩn đoán: màn hình 480 × 320, LVGL, điều khiển bằng 4 nút bấm vật lý.",
+      "contributions": [
+        {
+          "title": "Phát triển giao diện nhúng",
+          "items": [
+            "Làm việc với màn hình độ phân giải 480 × 320.",
+            "Xử lý các thành phần giao diện LVGL.",
+            "Tổ chức khu vực Header và vùng nội dung.",
+            "Tích hợp giao diện với 4 nút bấm vật lý."
+          ]
+        },
+        {
+          "title": "Chức năng tra cứu mã lỗi DTC",
+          "items": [
+            "Thiết kế luồng tra cứu mã lỗi offline.",
+            "Phân loại theo Honda, Yamaha và Vespa.",
+            "Xây dựng cấu trúc dữ liệu DTC.",
+            "Tổ chức thông tin mã lỗi, tên lỗi và nội dung hướng dẫn.",
+            "Tích hợp màn hình chi tiết mã lỗi."
+          ]
+        },
+        {
+          "title": "Chức năng tra cứu FOB",
+          "items": [
+            "Phân loại tra cứu theo xe và theo mã FOB.",
+            "Xây dựng các màn hình chọn thương hiệu, dòng xe và mã FOB.",
+            "Tổ chức dữ liệu tương ứng với từng dòng xe.",
+            "Xây dựng giao diện danh sách và chi tiết thông tin."
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "hrgenie",
+      "title": "HRGenie",
+      "subtitle": "Trợ lý AI hỏi đáp chính sách nhân sự (RAG có trích dẫn)",
+      "badge": "Demo Day AI20K",
+      "kind": "program",
+      "period": "11/2025 – 06/2026",
+      "role": "Tech Lead & Full-stack, nhóm 4 người",
+      "context": "Dự án BO-02, Demo Day AI20K 2026",
+      "tags": ["AI", "Fullstack"],
+      "stack": ["Next.js 16", "NestJS 11", "FastAPI + LangGraph", "PostgreSQL + pgvector", "Redis", "Docker", "GitHub Actions", "Prometheus/Grafana"],
+      "flow": ["Câu hỏi", "Truy xuất lai", "Evidence Gate", "Trích dẫn"],
+      "summary": "Nhân viên cần hỏi chính sách nội bộ và nhận câu trả lời đúng, có nguồn, đúng quyền xem.",
+      "problem": "Nhân viên cần hỏi chính sách nội bộ và nhận câu trả lời đúng, có nguồn, đúng quyền xem. Câu hỏi chạm dữ liệu nhạy cảm phải chuyển cho bộ phận nhân sự thay vì để AI tự trả lời.",
+      "architecture": "Thiếu bằng chứng thì từ chối; có bằng chứng mới trả lời kèm trích dẫn. Câu hỏi nhạy cảm rẽ sang ticket HR ngay ở bước định tuyến; câu hỏi thường phải qua Evidence Gate, thiếu bằng chứng thì hệ thống từ chối thay vì đoán.",
+      "contributions": [
+        "Thiết kế pipeline RAG 4 bước: hybrid retrieval (pgvector + full-text tiếng Việt, gộp bằng RRF) → rerank → Evidence Gate → Answer Verifier tất định. Thiếu bằng chứng thì hệ thống từ chối, không bịa.",
+        "Xây luồng câu hỏi nhạy cảm qua 3 tầng Agent – Backend – Frontend: định tuyến bằng rule thay vì LLM để giảm độ trễ, tự tạo ticket HR có mức ưu tiên và SLA theo giờ làm việc, lọc ticket trùng bằng embedding similarity.",
+        "Phân quyền tài liệu theo phòng ban ngay ở tầng SQL, không phụ thuộc LLM; thêm log canary citation để phát hiện rò rỉ.",
+        "Quản lý vòng đời tài liệu: ingest bất đồng bộ (trả 202, chạy nền parse → chunk → embed), phiên bản, rollback, soft delete, phát hiện trùng từ 80% cosine trên pgvector.",
+        "Frontend: chat có trích dẫn nguồn và chỉ báo độ tin cậy, thư viện tài liệu, PWA chạy offline, hiển thị theo vai trò. Đóng gói 4 service bằng Docker Compose cho dev và production; eval gate trong CI.",
+        "Đảm bảo chất lượng: đặc tả hệ thống V5 (16 mục); khoảng 270 test case kèm golden dataset (.xlsx + .jsonl) cho 4 tính năng F1–F4; bộ 11 tài liệu chính sách giả lập (kinh doanh, pháp lý, tài chính, nhân sự, chăm sóc khách hàng), mỗi tài liệu 12–15 trang, có bản V1/V2 để thử versioning.",
+        "Nhận diện thương hiệu: logo, mascot, thumbnail, slide Demo Day 11 trang."
+      ],
+      "results": ["Recall@8 = 1,0 và 100% câu trả lời trích đúng tài liệu trên bộ đánh giá của nhóm."],
+      "links": [{ "label": "Demo", "url": "https://c4-app-147.io.vn" }]
+    },
+    {
+      "slug": "usb-token",
+      "title": "USB Token xác thực không mật khẩu (FIDO2/WebAuthn)",
+      "subtitle": "Đề tài NCKH sinh viên cấp Học viện 2025–2026",
+      "badge": "NCKH 2025–2026",
+      "kind": "research",
+      "period": "11/2025 – 06/2026",
+      "tags": ["Nhúng", "Bảo mật"],
+      "stack": ["Vi điều khiển ARM", "C", "FIDO2/WebAuthn", "Mật mã khóa công khai", "Keycloak"],
+      "flow": ["Trang đăng nhập", "WebAuthn", "USB Token", "Keycloak"],
+      "summary": "Khóa bảo mật phần cứng chuẩn FIDO2 cho phép đăng nhập không cần mật khẩu bằng cặp khóa công khai.",
+      "problem": "Mật khẩu dễ lộ và dễ bị lừa đảo (phishing). Khóa bảo mật phần cứng chuẩn FIDO2 cho phép đăng nhập không cần mật khẩu bằng cặp khóa công khai.",
+      "contributions": [
+        "Nghiên cứu cơ chế xác thực không mật khẩu theo chuẩn FIDO2/WebAuthn.",
+        "Cài đặt thuật toán mật mã khóa công khai và giao thức FIDO2 trên vi điều khiển ARM.",
+        "Xây nguyên mẫu USB Security Token hỗ trợ đăng ký (registration) và xác thực (authentication) người dùng.",
+        "Kiểm thử đăng ký và đăng nhập không mật khẩu với Keycloak và backend tự xây."
+      ]
+    },
+    {
+      "slug": "smartwatch",
+      "title": "Đồng hồ thông minh nhận diện giọng nói",
+      "subtitle": "Đề tài NCKH sinh viên cấp Học viện 2024–2025",
+      "badge": "NCKH 2024–2025",
+      "kind": "research",
+      "period": "10/2024 – 06/2025",
+      "tags": ["Nhúng", "IoT"],
+      "stack": ["ESP32", "Wi-Fi", "REST API", "Viettel AI Speech-to-Text", "PCB lỗ"],
+      "flow": ["Micro", "ESP32", "Speech-to-Text", "Thời tiết"],
+      "summary": "Viết firmware ESP32 thu âm từ micro, gọi API Speech-to-Text của Viettel AI để nhận diện giọng nói.",
+      "contributions": [
+        "Thiết kế, thi công mạch trên PCB lỗ và hàn lắp toàn bộ linh kiện.",
+        "Viết firmware ESP32 thu âm từ micro, gọi API Speech-to-Text của Viettel AI để nhận diện giọng nói.",
+        "Gọi API thời tiết qua Wi-Fi, hiển thị thời tiết theo vị trí người dùng."
+      ]
+    },
+    {
+      "slug": "face-anti-spoofing",
+      "title": "Chống giả mạo khuôn mặt thời gian thực",
+      "subtitle": "Face Anti-Spoofing · Đồ án cuối khóa AI",
+      "badge": "Đồ án AI",
+      "kind": "course",
+      "tags": ["AI"],
+      "stack": ["Python", "TensorFlow/Keras", "MobileNetV2", "MediaPipe", "OpenCV", "Google Colab"],
+      "flow": ["Webcam", "MediaPipe", "MobileNetV2", "Thật / giả"],
+      "summary": "Cửa mở bằng khuôn mặt có thể bị lừa bằng ảnh trên màn hình điện thoại. Hệ thống cần phân biệt mặt thật với ảnh giả trước khi nhận diện danh tính.",
+      "problem": "Cửa mở bằng khuôn mặt có thể bị lừa bằng ảnh trên màn hình điện thoại. Hệ thống cần phân biệt mặt thật với ảnh giả trước khi nhận diện danh tính.",
+      "contributions": [
+        "Thu dữ liệu hai lớp REAL/SPOOF bằng webcam, cắt vùng mặt bằng MediaPipe.",
+        "Huấn luyện MobileNetV2 theo transfer learning trên GPU Google Colab, rồi chạy nhận diện thời gian thực bằng OpenCV."
+      ],
+      "note": "Module này là tầng liveness có thể ghép vào cửa tự động và nhà thông minh."
+    },
+    {
+      "slug": "fraud-detection",
+      "title": "Phát hiện gian lận giao dịch thẻ và ví điện tử",
+      "subtitle": "Capstone AI20K",
+      "badge": "Capstone AI20K",
+      "kind": "program",
+      "status": "Đã hoàn thành",
+      "tags": ["AI", "Fullstack"],
+      "stack": ["Python", "LLM", "FastAPI", "React", "PostgreSQL"],
+      "flow": ["Giao dịch", "Mô hình ML", "LLM giải thích", "Người duyệt"],
+      "summary": "Mô hình ML chấm điểm rủi ro, LLM giải thích lý do cảnh báo, giao dịch nghi ngờ vào hàng đợi cho người duyệt (human-in-the-loop).",
+      "problem": "Trong bộ dữ liệu Kaggle creditcardfraud, gian lận chỉ chiếm 492 trên 284.807 giao dịch (khoảng 0,17%). Mô hình đoán “không gian lận” cho mọi giao dịch vẫn đạt accuracy trên 99,8%, nên phải chọn metric và ngưỡng khác; cảnh báo cũng cần giải thích được và có người duyệt.",
+      "contributions": [
+        "Xử lý dữ liệu mất cân bằng cực đoan, đánh giá bằng PR-AUC, recall và precision thay cho accuracy.",
+        "Chọn ngưỡng quyết định theo chi phí nghiệp vụ thay vì mặc định 0,5.",
+        "Kết hợp đề bài FIN-02 (AI Agent phát hiện gian lận realtime cho ví điện tử): mô hình ML chấm điểm rủi ro, LLM giải thích lý do cảnh báo, giao dịch nghi ngờ vào hàng đợi cho người duyệt (human-in-the-loop).",
+        "Xây hệ thống FastAPI, React, PostgreSQL."
+      ]
+    },
+    {
+      "slug": "chacha20-fpga",
+      "title": "Bộ tăng tốc mã hóa ChaCha20 trên FPGA",
+      "badge": "FPGA",
+      "kind": "hardware",
+      "tags": ["Vi mạch", "Bảo mật"],
+      "stack": ["VHDL", "Vivado/Vitis", "MicroBlaze", "AXI4-Lite", "ChaCha20 (RFC 8439)"],
+      "flow": ["MicroBlaze", "AXI4-Lite", "Lõi ChaCha20", "Bản mã"],
+      "summary": "Thiết kế bộ tăng tốc ChaCha20 theo RFC 8439 bằng VHDL trên FPGA.",
+      "contributions": [
+        "Thiết kế bộ tăng tốc ChaCha20 theo RFC 8439 bằng VHDL trên FPGA.",
+        "Ghép bộ tăng tốc với vi xử lý mềm MicroBlaze qua bus AXI4-Lite, phát triển trên Vivado/Vitis."
+      ]
+    },
+    {
+      "slug": "standard-cell",
+      "title": "Thư viện standard cell CMOS 45 nm",
+      "subtitle": "FreePDK45",
+      "badge": "VLSI",
+      "kind": "hardware",
+      "tags": ["Vi mạch"],
+      "stack": ["Cadence Virtuoso", "Calibre DRC/LVS", "FreePDK45", "Vivado"],
+      "flow": ["Schematic", "Layout", "DRC / LVS", "GDS"],
+      "summary": "Đi trọn quy trình full-custom: schematic → layout → mô phỏng → kiểm tra DRC/LVS bằng Calibre → xuất GDS.",
+      "contributions": [
+        "Đi trọn quy trình full-custom: schematic → layout → mô phỏng → kiểm tra DRC/LVS bằng Calibre → xuất GDS.",
+        "Thiết kế chuỗi inverter đệm xung clock nhiều cỡ (1×, 2×, 4×, 8×) cho mạng phân phối clock.",
+        "Làm RTL và tổng hợp trên Vivado."
+      ],
+      "note": "Bước tiếp theo là flow RTL-to-GDSII mã nguồn mở với LibreLane (xem mục Đang phát triển)."
+    },
+    {
+      "slug": "portfolio-web",
+      "title": "Website portfolio cá nhân",
+      "badge": "Cá nhân",
+      "kind": "personal",
+      "tags": ["Fullstack"],
+      "stack": ["NestJS", "MongoDB", "Next.js", "TypeScript"],
+      "flow": ["Khu admin", "NestJS API", "MongoDB", "Next.js"],
+      "summary": "Tách khu public và khu admin để tự cập nhật nội dung không cần sửa code.",
+      "contributions": [
+        "Tách khu public và khu admin để tự cập nhật nội dung không cần sửa code.",
+        "Viết đặc tả API endpoint, chia nhỏ task và tài liệu hướng dẫn triển khai."
+      ]
+    }
+  ],
+
+  "inProgress": [
+    {
+      "title": "RTL-to-GDSII mã nguồn mở: LibreLane + GF180MCU",
+      "context": "Nhiệm vụ thực tập 11/2026",
+      "status": "Đang thực hiện",
+      "summary": "Dựng môi trường LibreLane (OpenLane 2) với PDK GF180MCU, chạy flow trên thiết kế mẫu rồi thiết kế riêng, kiểm tra DRC/LVS/STA, viết báo cáo.",
+      "stack": ["LibreLane", "Yosys", "OpenROAD", "Magic", "KLayout", "Netgen", "OpenSTA"]
+    },
+    {
+      "title": "RAV-03: sinh kịch bản kiểm thử xe tự hành từ ngôn ngữ tự nhiên",
+      "status": "Nghiên cứu",
+      "summary": "Chuyển mô tả bằng lời thành kịch bản OpenSCENARIO chạy trên esmini; xây taxonomy ODD cho đường Việt Nam và chiến lược tạo dataset.",
+      "stack": ["OpenSCENARIO", "esmini"]
+    },
+    {
+      "title": "Game đầu tay: action RPG 2.5D pixel-art cổ trang tu tiên",
+      "status": "Lên ý tưởng",
+      "summary": "Cốt truyện 5 hồi có kết thúc mở cho phần sau; lên cấp, nhiệm vụ, thu thập tài nguyên, nâng phẩm trang bị; ít nút chiến đấu để dễ chơi.",
+      "stack": ["Godot"]
+    }
+  ],
+
+  "education": [
+    {
+      "school": "Học viện Kỹ thuật Mật mã",
+      "period": "2022 – nay",
+      "degree": "Ngành Điện tử – Viễn thông",
+      "points": [
+        "Chuyên sâu Hệ thống nhúng và Điều khiển tự động.",
+        "GPA 2.91/4.",
+        "Đồ án tốt nghiệp: Nền tảng nhà thông minh IoT bảo mật (DT060207).",
+        "Kiến thức nổi bật: thiết kế vi mạch CMOS/VLSI (FreePDK45), FPGA, phân tích tấn công kênh kề CPA trên AES-128, hệ điều hành thời gian thực."
+      ]
+    },
+    {
+      "school": "Chương trình AI20K · VinUni",
+      "period": "Đang tham gia",
+      "degree": "Track AI Infrastructure",
+      "points": [
+        "Docker → model serving → MLOps và observability, cùng nền tảng CI/CD cho hệ thống AI.",
+        "Dự án trong chương trình: HRGenie (BO-02), capstone phát hiện gian lận giao dịch."
+      ]
+    }
+  ],
+
+  "awards": [
+    { "date": "06/2026", "title": "Giải Sản phẩm tiêu biểu, NCKH sinh viên cấp Học viện" },
+    { "date": "04/2026", "title": "TOEIC 510", "area": "Tiếng Anh" },
+    { "date": "09/2025", "title": "Chứng chỉ IoT, Samsung Innovation Campus", "area": "IoT" },
+    { "date": "06/2025", "title": "Giải Khuyến khích, NCKH sinh viên cấp Học viện" },
+    { "date": "11/2024", "title": "Giải Nhì Robocon cấp Học viện 2024" }
+  ],
+
+  "courses": [
+    "Quản lý dự án CNTT; nền tảng BA và thiết kế hệ thống (đã hoàn thành).",
+    "Khóa RTOS/FreeRTOS 5 chương (đang học)."
+  ],
+
+  "docs": [
+    { "title": "AI Từ Zero Đến Thực Chiến", "size": "13 chương", "about": "Giáo trình AI/ML tiếng Việt" },
+    { "title": "AI Business & Product", "size": "21 file, khoảng 1,6 MB Markdown", "about": "AI trong kinh doanh và phát triển sản phẩm" },
+    { "title": "Embedded Linux", "size": "khoảng 30 trang", "about": "U-Boot, kernel, Device Tree, Buildroot, lab QEMU, câu hỏi phỏng vấn" },
+    { "title": "150 câu hỏi phỏng vấn firmware nhúng", "size": "10 phần, mỗi phần 15 câu", "about": "Cortex-M, ngắt, DMA, RTOS, watchdog, giao thức, bảo mật; có đáp án và lỗi thường gặp" },
+    { "title": "Docker", "size": "15 chương", "about": "Dockerfile cho production, observability, hardening container" },
+    { "title": "CI/CD", "size": "nhiều tập", "about": "GitHub Actions, GitLab CI, Docker, pipeline cho firmware nhúng" },
+    { "title": "Nginx", "size": "1 tài liệu", "about": "Tham khảo cấu hình" },
+    { "title": "Ngân hàng đề tài AI20K", "size": "360 đề tài, 13 ứng viên capstone", "about": "Phân loại đề tài, đánh giá khả thi, dữ liệu và benchmark" }
+  ],
+
+  "channels": [
+    {
+      "name": "DevOnTiktok",
+      "url": "",
+      "about": "Video ngắn 9:16 khoảng 1 phút, motion graphics và lồng tiếng tiếng Việt về nhúng, IoT, AI.",
+      "topics": [
+        "ESP32 deep sleep: từ hết pin sau 1 ngày thành dùng vài năm",
+        "Lỗi DMA và D-Cache trên Cortex-M7",
+        "Vì sao ô tô dùng CAN bus thay vì Wi-Fi",
+        "Chân strapping khiến ESP32 không boot",
+        "ISR UART làm quá nhiều việc gây mất dữ liệu",
+        "ADC2 ngừng chạy khi bật Wi-Fi",
+        "Cổng JTAG/SWD quên khóa"
+      ]
+    },
+    {
+      "name": "AI Thực Dụng",
+      "handle": "@aithucdung",
+      "url": "",
+      "about": "Kênh YouTube tiếng Việt về công cụ AI cho người mới, định vị “không hype, chỉ kết quả thực tế”.",
+      "topics": ["Đã có nhận diện kênh", "Kho 30 ý tưởng video theo 5 nhóm chủ đề"]
+    }
+  ],
+
+  "hobbies": [
+    { "name": "Robocon", "detail": "Giải Nhì Robocon cấp Học viện 2024" },
+    { "name": "Cầu lông", "detail": "Chơi cầu lông, quan tâm tổ chức giải phong trào cấp câu lạc bộ" },
+    { "name": "Thiết kế", "detail": "Xây thương hiệu cá nhân “Nox” (logo, nhận diện) và bộ nhận diện cho HRGenie (logo, mascot)" },
+    { "name": "Làm game", "detail": "Đang lên ý tưởng game đầu tay bằng Godot" },
+    { "name": "Tài chính", "detail": "Tự tìm hiểu thị trường chứng khoán" },
+    { "name": "Khác", "detail": "Đọc sách, truyện, nghe nhạc" }
+  ],
+
+  "focus": [
+    {
+      "id": "embedded",
+      "label": "Nhúng / IoT",
+      "headline": "Embedded & IoT Engineer",
+      "tags": ["Nhúng", "IoT"],
+      "projects": ["smart-home", "easyscan", "usb-token", "smartwatch"],
+      "skills": "ESP-IDF, FreeRTOS, LVGL, BLE, PCB, giao thức, mTLS"
+    },
+    {
+      "id": "security",
+      "label": "Bảo mật nhúng",
+      "headline": "Embedded Security Engineer",
+      "tags": ["Bảo mật"],
+      "projects": ["usb-token", "smart-home", "chacha20-fpga"],
+      "skills": "FIDO2, PKI, TLS, mật mã trên MCU, kênh kề"
+    },
+    {
+      "id": "ai",
+      "label": "AI",
+      "headline": "AI Engineer · RAG và AI Agent có kiểm chứng",
+      "tags": ["AI"],
+      "projects": ["hrgenie", "fraud-detection", "smart-home", "face-anti-spoofing"],
+      "skills": "RAG, LangGraph, đánh giá bằng golden dataset, HITL"
+    },
+    {
+      "id": "fullstack",
+      "label": "Fullstack",
+      "headline": "Fullstack Developer · định hướng Linux/Server",
+      "tags": ["Fullstack"],
+      "projects": ["hrgenie", "portfolio-web"],
+      "skills": "Go/Gin, NestJS, Next.js, PostgreSQL, Docker Compose; Linux đang học"
+    },
+    {
+      "id": "ic",
+      "label": "Vi mạch",
+      "headline": "IC Design Intern",
+      "tags": ["Vi mạch"],
+      "projects": ["standard-cell", "chacha20-fpga"],
+      "skills": "Cadence, Calibre, VHDL, Vivado, RTL-to-GDSII"
+    }
+  ]
+}

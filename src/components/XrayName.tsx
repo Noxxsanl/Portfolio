@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type RefObject } from "react";
 import { hasFinePointer, prefersReducedMotion } from "@/lib/motion";
 
 const GLYPHS = "01<>/\\#%&*+=$ABCDEFGHIJKLMNOPQRSTUVWXYZ";
@@ -45,10 +45,15 @@ export function XrayName({ lines, play }: { lines: string[]; play: boolean }) {
   }, [play, lines]);
 
   useLens(ref, ready);
+  useFit(ref, ready);
 
   const label = lines.join(" ");
+  // Size the name from its column, not the window: the longest line gets ~0.66em per character,
+  // so it fills the column without running under the code window (globals.css clamps the result).
+  const longest = Math.max(...lines.map((l) => [...l.normalize("NFC")].length));
+  const fit = { "--name-fit": `calc(100cqi / ${(longest * 0.66).toFixed(2)})` } as CSSProperties;
   return (
-    <h1 className="name" ref={ref} aria-label={label} data-cursor="scan" data-cursor-label="SCAN ◎">
+    <h1 className="name" ref={ref} style={fit} aria-label={label} data-cursor="scan" data-cursor-label="SCAN ◎">
       {shown.map((line, i) => (
         <span key={i} className="name-line" aria-hidden="true">
           {line}
@@ -60,6 +65,42 @@ export function XrayName({ lines, play }: { lines: string[]; play: boolean }) {
       </span>
     </h1>
   );
+}
+
+/**
+ * Safety net for names with unusually wide letters: if the widest line still overflows its column
+ * once the real font has loaded, shrink the type until it fits. For most names the CSS sizing is
+ * already right and this never touches anything.
+ */
+function useFit(ref: RefObject<HTMLHeadingElement | null>, settled: boolean) {
+  useEffect(() => {
+    const h1 = ref.current;
+    const column = h1?.parentElement;
+    if (!h1 || !column) return;
+    let width = -1;
+    const fit = () => {
+      if (column.clientWidth === width) return; // only widths matter; ignore height changes
+      width = column.clientWidth;
+      h1.style.removeProperty("font-size");
+      // Measure the text lines, not the <h1>: its lens and x-ray layer reach past the letters.
+      const need = Math.max(...[...h1.querySelectorAll<HTMLElement>(".name-line")].map((l) => l.scrollWidth));
+      if (need > width) {
+        const size = parseFloat(getComputedStyle(h1).fontSize);
+        h1.style.fontSize = `${Math.floor((size * width) / need)}px`;
+      }
+    };
+    fit();
+    void document.fonts.ready.then(() => {
+      width = -1; // the real font can be wider than the fallback: measure again
+      fit();
+    });
+    const ro = new ResizeObserver(fit);
+    ro.observe(column);
+    return () => {
+      ro.disconnect();
+      h1.style.removeProperty("font-size");
+    };
+  }, [ref, settled]); // measure again once the decode has settled on the real letters
 }
 
 /**

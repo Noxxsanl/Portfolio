@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Icon } from "./Icon";
 
 /** Copies `text` to the clipboard and says so for a moment. */
-export function CopyButton({ text }: { text: string }) {
+export function CopyButton({ text, label, done }: { text: string; label: string; done: string }) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -25,7 +25,7 @@ export function CopyButton({ text }: { text: string }) {
   return (
     <button type="button" className="copy-btn" onClick={copy} data-copied={copied || undefined}>
       <Icon name={copied ? "check" : "copy"} />
-      <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
+      <span aria-live="polite">{copied ? done : label}</span>
     </button>
   );
 }

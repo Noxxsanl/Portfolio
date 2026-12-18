@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { firmware } from "@/content/site";
+import { code } from "@/content/ui";
 import { highlight, type Token } from "@/lib/highlight";
 import { prefersReducedMotion } from "@/lib/motion";
 
@@ -10,11 +10,11 @@ const CPS = 150;
 const LINE_PAUSE = 55;
 
 /**
- * An editor window with the firmware snippet from content/site.tsx. When `play` turns true the
+ * An editor window with the firmware snippet from content/ui.ts. When `play` turns true the
  * code types itself out; an invisible copy underneath holds the final size, so nothing reflows.
  */
 export function CodeWindow({ play }: { play: boolean }) {
-  const lines = useMemo(() => highlight(firmware.code), []);
+  const lines = useMemo(() => highlight(code.source), []);
   /** How many characters are showing; null = all of them (server render, reduced motion, done). */
   const [typed, setTyped] = useState<number | null>(null);
 
@@ -57,9 +57,9 @@ export function CodeWindow({ play }: { play: boolean }) {
           <i />
           <i />
         </span>
-        <span className="win-title">{firmware.file}</span>
+        <span className="win-title">{code.file}</span>
         <span className="win-meta" aria-hidden="true">
-          UTF-8 · C
+          {code.meta}
         </span>
       </div>
       <div className="code-stack">

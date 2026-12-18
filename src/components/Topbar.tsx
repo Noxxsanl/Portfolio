@@ -1,7 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { hero, nav, site } from "@/content/site";
+import { has, portfolio } from "@/content";
+import { chrome, nav, sectionOrder } from "@/content/ui";
+
+const { profile, contact } = portfolio;
+const navIds = new Set(nav.map((n) => n.id));
+
+/** The top-bar link a section belongs to: its own, or the nearest one before it (none for the hero). */
+function linkFor(sectionId: string) {
+  for (let i = sectionOrder.indexOf(sectionId); i >= 0; i--) {
+    if (navIds.has(sectionOrder[i])) return sectionOrder[i];
+  }
+  return null;
+}
 
 /**
  * Fixed top bar: wordmark, section links (the one in view is marked current), a scroll-progress
@@ -13,9 +25,8 @@ export function Topbar() {
   const [open, setOpen] = useState(false);
   const barRef = useRef<HTMLElement>(null);
 
-  // Which section crosses the middle of the screen (none, between sections or over the hero).
+  // Which section crosses the middle of the screen.
   useEffect(() => {
-    const ids = ["top", ...nav.map((n) => n.id)];
     const crossing = new Set<string>();
     const io = new IntersectionObserver(
       (entries) => {
@@ -23,12 +34,12 @@ export function Topbar() {
           if (e.isIntersecting) crossing.add(e.target.id);
           else crossing.delete(e.target.id);
         }
-        const id = ids.find((i) => crossing.has(i)) ?? null;
-        setActive(id === "top" ? null : id);
+        const id = sectionOrder.find((s) => crossing.has(s));
+        setActive(id ? linkFor(id) : null);
       },
       { rootMargin: "-45% 0px -50% 0px" },
     );
-    for (const id of ids) {
+    for (const id of sectionOrder) {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     }
@@ -75,13 +86,18 @@ export function Topbar() {
 
   return (
     <>
+      <a className="skip" href="#main">
+        {chrome.skipLink}
+      </a>
       <header className="topbar" ref={barRef} data-scrolled={scrolled || open || undefined}>
         <div className="topbar-inner">
-          <a className="logo" href="#top" aria-label={`${site.name} — back to top`} onClick={() => setOpen(false)}>
-            {site.initials}
-            <span className="logo-caret" aria-hidden="true">_</span>
+          <a className="logo" href="#top" aria-label={`${profile.displayName} — ${chrome.backToTop}`} onClick={() => setOpen(false)}>
+            {profile.monogram}
+            <span className="logo-caret" aria-hidden="true">
+              _
+            </span>
           </a>
-          <nav className="topnav" aria-label="Sections">
+          <nav className="topnav" aria-label="Mục lục">
             {nav.map(({ id, label }) => (
               <a key={id} href={`#${id}`} aria-current={active === id ? "location" : undefined}>
                 {label}
@@ -99,7 +115,7 @@ export function Topbar() {
               <i />
               <i />
             </span>
-            {open ? "Close" : "Menu"}
+            {open ? chrome.close : chrome.menu}
           </button>
         </div>
         <div className="progress" aria-hidden="true">
@@ -108,7 +124,7 @@ export function Topbar() {
       </header>
 
       <div id="menu" className="menu" hidden={!open}>
-        <nav aria-label="Sections">
+        <nav aria-label="Mục lục">
           {nav.map(({ id, label }, i) => (
             <a key={id} href={`#${id}`} onClick={() => setOpen(false)} style={{ ["--i" as string]: i }}>
               <span className="menu-idx">{String(i + 1).padStart(2, "0")}</span>
@@ -118,7 +134,8 @@ export function Topbar() {
         </nav>
         <p className="menu-foot">
           <span className="led" aria-hidden="true" />
-          {hero.status} · {site.email}
+          {profile.status}
+          {has(contact.email) && ` · ${contact.email}`}
         </p>
       </div>
     </>

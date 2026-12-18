@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { device } from "@/content/site";
+import { device } from "@/content/ui";
 
 /** One heartbeat on a 60-unit-wide strip, baseline at y = 14: P wave, QRS spike, T wave. */
 const BEAT = "h12q3-4 6 0h6l2 2.5 2.5-14.5 2.5 17 2-5h5q4-5.5 8 0h14";
@@ -12,16 +12,16 @@ const hms = (s: number) =>
   [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map((n) => String(n).padStart(2, "0")).join(":");
 
 /**
- * The live panel under the code window: static rows from content/site.tsx, an uptime clock that
+ * The live panel under the code window: static rows from content/ui.ts, an uptime clock that
  * counts from page load, and the human half of the device — an ECG trace with a drifting BPM.
  */
 export function DeviceStatus() {
-  const [uptime, setUptime] = useState(device.uptime);
+  const [uptime, setUptime] = useState(device.uptimeStart);
   const [bpm, setBpm] = useState(device.bpm);
 
   useEffect(() => {
     const t0 = performance.now();
-    const clock = setInterval(() => setUptime(device.uptime + Math.floor((performance.now() - t0) / 1000)), 1000);
+    const clock = setInterval(() => setUptime(device.uptimeStart + Math.floor((performance.now() - t0) / 1000)), 1000);
     const heart = setInterval(() => {
       setBpm((b) => Math.max(device.bpm - 3, Math.min(device.bpm + 4, b + (Math.random() < 0.5 ? -1 : 1))));
     }, 2400);
@@ -56,13 +56,13 @@ export function DeviceStatus() {
           );
         })}
         <div className="row">
-          <dt>Uptime</dt>
+          <dt>{device.uptime}</dt>
           <dd>
             <time suppressHydrationWarning>{hms(uptime)}</time>
           </dd>
         </div>
         <div className="row row-pulse">
-          <dt>Pulse</dt>
+          <dt>{device.pulse}</dt>
           <dd>
             <svg className="ecg" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true">
               <path d={ECG} style={{ animationDuration: `${(120 / device.bpm).toFixed(2)}s` }} />

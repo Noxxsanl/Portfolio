@@ -31,15 +31,27 @@ export function ScrubText({ text }: { text: string }) {
 
   return (
     <span className="scrub" ref={ref}>
-      {text.split(" ").map((word, i) => {
-        const starred = word.length > 2 && word.startsWith("*") && word.endsWith("*");
-        return (
-          <Fragment key={i}>
-            {i > 0 && " "}
-            <span className="w">{starred ? <span className="hl">{word.slice(1, -1)}</span> : word}</span>
-          </Fragment>
-        );
-      })}
+      {words(text).map(({ word, lit }, i) => (
+        <Fragment key={i}>
+          {i > 0 && " "}
+          <span className="w">{lit ? <span className="hl">{word}</span> : word}</span>
+        </Fragment>
+      ))}
     </span>
   );
+}
+
+/** Splits on spaces; a *starred run* — one word or several — comes back flagged, stars removed. */
+function words(text: string) {
+  let lit = false;
+  return text.split(" ").map((raw) => {
+    let word = raw;
+    const opens = word.startsWith("*");
+    if (opens) word = word.slice(1);
+    const closes = word.endsWith("*");
+    if (closes) word = word.slice(0, -1);
+    const on = lit || opens;
+    lit = on && !closes;
+    return { word, lit: on };
+  });
 }

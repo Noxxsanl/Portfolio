@@ -18,7 +18,28 @@ const PATHS = {
     </>
   ),
   arrow: <path d="M7 17 17 7M8 7h9v9" />,
+  arrowDown: <path d="M7 7l10 10M17 8v9H8" />,
   up: <path d="M12 19V5M5 12l7-7 7 7" />,
+  file: (
+    <>
+      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+      <path d="M14 2v6h6M16 13H8M16 17H8M10 9H8" />
+    </>
+  ),
+  linkedin: (
+    <>
+      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z" />
+      <rect x="2" y="9" width="4" height="12" />
+      <circle cx="4" cy="4" r="2" />
+    </>
+  ),
+  globe: (
+    <>
+      <circle cx="12" cy="12" r="10" />
+      <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+    </>
+  ),
+  play: <path d="m6 3 14 9-14 9z" />,
   copy: (
     <>
       <rect x="9" y="9" width="13" height="13" rx="2" />

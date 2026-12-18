@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter_Tight, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
-import { site } from "@/content/site";
+import { portfolio } from "@/content";
 import "./globals.css";
 
 // Three variable fonts, all with Vietnamese glyphs: a tight grotesk for display, a geometric sans
@@ -18,8 +18,8 @@ const mono = JetBrains_Mono({ subsets: ["latin", "vietnamese"], variable: "--nf-
 const BOOT_GATE = `(function(){var d=document.documentElement;d.setAttribute("data-js","");setTimeout(function(){d.removeAttribute("data-boot");if(!d.hasAttribute("data-reveals"))d.removeAttribute("data-js")},6000);try{if(sessionStorage.getItem("nx-booted")||matchMedia("(prefers-reduced-motion: reduce)").matches)return;d.setAttribute("data-boot","")}catch(e){}})()`;
 
 export const metadata: Metadata = {
-  title: site.title,
-  description: site.description,
+  title: portfolio.meta.title,
+  description: portfolio.meta.description,
 };
 
 export const viewport: Viewport = {
@@ -35,7 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     // data-scroll-behavior: keep smooth anchor scrolling, but let route changes jump instantly.
     // suppressHydrationWarning: the inline script adds attributes to <html> before React hydrates.
     <html
-      lang="en"
+      lang={portfolio.meta.lang}
       data-scroll-behavior="smooth"
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
       suppressHydrationWarning

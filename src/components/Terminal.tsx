@@ -1,103 +1,107 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent, type MouseEvent } from "react";
-import { contact, expertise, hero, links, projects, site } from "@/content/site";
+import { has, portfolio } from "@/content";
+import { terminal as t } from "@/content/ui";
+import { pad, slug } from "@/lib/text";
 
 type Kind = "in" | "out" | "ok" | "err" | "sys";
 type Line = { id: number; kind: Kind; text: string };
 type Reply = { lines: [Kind, string][]; clear?: boolean; copy?: string; open?: string };
 
-const COMMANDS: [string, string][] = [
-  ["help", "list commands"],
-  ["whoami", "who's on the other end"],
-  ["about", "the short version"],
-  ["projects", "modules I've shipped"],
-  ["skills", "what's on the board"],
-  ["contact", "email me (copies the address)"],
-  ["socials", "where else to find me"],
-  ["clear", "wipe the screen"],
-];
-const QUICK = ["help", "whoami", "projects", "contact"];
-const SOCIALS: Record<string, string> = { github: links.github, linkedin: links.linkedin, blog: links.blog };
+const { profile, contact, projects, experience, skills, awards, docs, channels } = portfolio;
+const out = (text: string): [Kind, string] => ["out", text];
+
+/** Links the shell can open; empty ones answer "not linked yet". */
+const LINKS: Record<string, string> = {
+  github: contact.github,
+  linkedin: contact.linkedin,
+  website: contact.website,
+  cv: contact.cvVi,
+  ...Object.fromEntries(channels.map((c) => [slug(c.name), c.url])),
+};
 
 function openLink(name: string): Reply {
-  const href = SOCIALS[name.toLowerCase()];
-  if (!href) return { lines: [["err", `open: unknown link '${name}'. Try: ${Object.keys(SOCIALS).join(", ")}.`]] };
-  if (href === "#") return { lines: [["err", `${name}: link not set yet.`]] };
-  return { lines: [["ok", `Opening ${name}…`]], open: href };
+  const key = name.toLowerCase();
+  if (!(key in LINKS)) return { lines: [["err", t.unknownLink(name, Object.keys(LINKS).join(", "))]] };
+  if (!has(LINKS[key])) return { lines: [["err", t.noLink(key)]] };
+  return { lines: [["ok", t.opening(key)]], open: LINKS[key] };
 }
 
-/** What the shell says back. Everything it knows comes from content/site.tsx. */
+/** What the shell says back. Everything it knows comes from portfolio.json. */
 function respond(raw: string): Reply {
   const [cmd = "", ...args] = raw.trim().split(/\s+/);
   const arg = args.join(" ");
-  switch (cmd.toLowerCase()) {
+  switch (slug(cmd)) {
     case "":
       return { lines: [] };
     case "help":
-      return {
-        lines: [["out", "Available commands:"], ...COMMANDS.map(([n, d]): [Kind, string] => ["out", `  ${n.padEnd(10)}${d}`])],
-      };
+      return { lines: [out(t.available), ...t.commands.map(([n, d]) => out(`  ${n.padEnd(10)}${d}`))] };
     case "whoami":
       return {
-        lines: [
-          ["out", `${site.name} — ${hero.roles.join(" · ")}`],
-          ["out", `${hero.location} · ${hero.utc} · ${hero.status.toLowerCase()}`],
-        ],
+        lines: [out(`${profile.displayName} — ${profile.headline}`), out(`${profile.location} · ${profile.utc} · ${profile.status.toLowerCase()}`)],
       };
     case "about":
-      return { lines: [["out", contact.terminal.bio]] };
+      return { lines: [out(profile.bioShort)] };
     case "projects":
     case "work":
-      return { lines: projects.map((p): [Kind, string] => ["out", `${p.id}  ${p.title.padEnd(19)}[${p.status.toUpperCase()}]`]) };
+      return { lines: projects.map((p, i) => out(`${pad(i + 1)}  ${p.title}  [${p.badge}]`)) };
     case "skills":
+      return { lines: skills.layers.map((l) => out(`${l.part} ${l.name.toUpperCase()}: ${l.pins.join(" · ")}`)) };
+    case "exp":
+    case "experience":
       return {
-        lines: expertise.chips.map((c): [Kind, string] => ["out", `${c.part} ${c.name.toUpperCase().padEnd(10)}${c.pins.join(" · ")}`]),
+        lines: experience.map((e, i) => out(`v${experience.length - i}.0  ${e.period.padEnd(18)}${e.role} @ ${e.org}`)),
       };
+    case "awards":
+      return { lines: awards.map((a) => out(`${a.date}  ${a.title}`)) };
+    case "ls":
+      return { lines: docs.map((d) => out(`${d.title}/  (${d.size})`)) };
+    case "cat": {
+      const doc = docs.find((d) => arg && slug(d.title).includes(slug(arg)));
+      if (doc) return { lines: [out(`${doc.title} — ${doc.about}`)] };
+      if (/secret/i.test(arg)) return { lines: [["err", t.denied]] };
+      return { lines: [["err", t.noFile(arg)]] };
+    }
     case "contact":
     case "email":
-      return { lines: [["out", `→ ${site.email}`]], copy: site.email };
+      return has(contact.email)
+        ? { lines: [out(`→ ${contact.email}`)], copy: contact.email }
+        : { lines: [["sys", t.noEmail]] };
     case "socials":
       return {
-        lines: [
-          ...Object.entries(SOCIALS).map(([k, v]): [Kind, string] => ["out", `${k.padEnd(10)}${v === "#" ? "(not linked yet)" : v}`]),
-          ["sys", "Tip: `open github` opens one."],
-        ],
+        lines: Object.entries(LINKS).map(([k, v]) => out(`${k.padEnd(14)}${has(v) ? v : "—"}`)),
       };
     case "open":
       return openLink(arg);
     case "github":
     case "linkedin":
-    case "blog":
-      return openLink(cmd);
+    case "website":
+    case "cv":
+      return openLink(slug(cmd));
     case "clear":
     case "cls":
       return { lines: [], clear: true };
-    case "ls":
-      return { lines: [["out", "projects/  skills/  contact.txt  .secrets/"]] };
-    case "cat":
-      if (/contact/i.test(arg)) return { lines: [["out", site.email]] };
-      if (/secret/i.test(arg)) return { lines: [["err", "Permission denied. Nice try, human."]] };
-      return { lines: [["err", `cat: ${arg || "?"}: no such file`]] };
     case "cd":
-      if (/secret/i.test(arg)) return { lines: [["err", "Permission denied. Nice try, human."]] };
-      return { lines: [["sys", "No need — everything is on one page. Just scroll."]] };
+      return /secret/i.test(arg) ? { lines: [["err", t.denied]] } : { lines: [["sys", t.cd]] };
     case "sudo":
-      return { lines: [["out", "[sudo] password for guest: ********"], ["ok", "Access granted. Next step: run `contact`."]] };
+      return { lines: [out(t.sudo[0]), ["ok", t.sudo[1]]] };
     case "echo":
-      return { lines: [["out", arg]] };
+      return { lines: [out(arg)] };
     case "date":
-      return { lines: [["out", new Date().toString()]] };
+      return { lines: [out(new Date().toLocaleString("vi-VN", { timeZone: profile.timeZone }))] };
     case "exit":
     case "logout":
-      return { lines: [["sys", "There is no exit. Only scroll."]] };
+      return { lines: [["sys", t.exit]] };
     case "rm":
-      return { lines: [["err", "rm: permission denied — this body is load-bearing."]] };
+      return { lines: [["err", t.rm]] };
     case "hi":
     case "hello":
-      return { lines: [["out", "Hello, human. Type `help` to look around."]] };
+    case "chao":
+    case "xin-chao":
+      return { lines: [out(t.hello)] };
     default:
-      return { lines: [["err", `command not found: ${cmd}. Type 'help'.`]] };
+      return { lines: [["err", t.notFound(cmd)]] };
   }
 }
 
@@ -106,13 +110,12 @@ function respond(raw: string): Reply {
  * Ctrl+L clears. The buttons underneath run the common commands for people who'd rather not type.
  */
 export function Terminal() {
-  const { user, host, greeting } = contact.terminal;
-  const prompt = `${user}@${host}:~$`;
-  const [lines, setLines] = useState<Line[]>(() => greeting.map((text, id) => ({ id, kind: "sys", text })));
+  const prompt = `${t.user}@${t.host}:~$`;
+  const [lines, setLines] = useState<Line[]>(() => t.greeting.map((text, id) => ({ id, kind: "sys", text })));
   const [value, setValue] = useState("");
   const [history, setHistory] = useState<string[]>([]);
   const [browsing, setBrowsing] = useState<number | null>(null);
-  const nextId = useRef(greeting.length);
+  const nextId = useRef(t.greeting.length);
   const bodyRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const inputId = useId();
@@ -139,7 +142,7 @@ export function Terminal() {
     setValue("");
     if (reply.copy)
       navigator.clipboard?.writeText(reply.copy).then(
-        () => push([["ok", "✓ Copied to clipboard."]]),
+        () => push([["ok", t.copied]]),
         () => {},
       );
     if (reply.open) window.open(reply.open, "_blank", "noopener,noreferrer");
@@ -163,7 +166,7 @@ export function Terminal() {
       setValue(i < history.length ? history[i] : "");
     } else if (e.key === "Tab" && value.trim()) {
       // Complete a unique command; otherwise let Tab move focus as usual.
-      const hits = COMMANDS.map(([n]) => n).filter((n) => n.startsWith(value.trim().toLowerCase()));
+      const hits = t.commands.map(([n]) => n).filter((n) => n.startsWith(value.trim().toLowerCase()));
       if (hits.length === 1 && hits[0] !== value.trim()) {
         e.preventDefault();
         setValue(`${hits[0]} `);
@@ -189,14 +192,14 @@ export function Terminal() {
           <i />
         </span>
         <span className="win-title">
-          {user}@{host}: ~
+          {t.user}@{t.host}: ~
         </span>
         <span className="win-meta" aria-hidden="true">
-          nx-shell
+          nox-shell
         </span>
       </div>
       <div className="term-body" ref={bodyRef} onClick={focusInput}>
-        <div role="log" aria-live="polite" aria-label="Terminal output">
+        <div role="log" aria-live="polite" aria-label={t.output}>
           {lines.map((l) => (
             <p key={l.id} className={`t-line t-${l.kind}`}>
               {l.kind === "in" ? (
@@ -225,12 +228,12 @@ export function Terminal() {
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="send"
-            aria-label="Terminal command"
+            aria-label={t.label}
           />
         </form>
       </div>
       <div className="t-quick">
-        {QUICK.map((q) => (
+        {t.quick.map((q) => (
           <button key={q} type="button" onClick={() => run(q)}>
             {q}
           </button>

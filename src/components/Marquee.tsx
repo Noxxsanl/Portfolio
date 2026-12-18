@@ -1,17 +1,20 @@
 "use client";
 
 import { Fragment, useEffect, useRef, type ReactNode } from "react";
-import { marquee } from "@/content/site";
+import { portfolio } from "@/content";
 import { gsap, ScrollTrigger } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/motion";
+
+/** The lime tape: the six layers of the stack, silicon to user. */
+const BUS = portfolio.layers.columns.map((c) => c.short);
 
 /** Base drift in px/s; scrolling adds up to BOOST times more. */
 const SPEED = 60;
 const BOOST = 5;
 
 /**
- * Two crossed tapes between the hero and the work: a lime data bus of what I build, and a
- * telemetry feed under it. They drift on their own; scrolling whips them faster, skews them, and
+ * Two crossed tapes between the hero and the work: a lime data bus of the six layers, and a
+ * telemetry feed of real numbers under it. They drift on their own; scrolling whips them faster, skews them, and
  * flips their direction with the scroll's.
  */
 export function Marquee() {
@@ -70,14 +73,14 @@ export function Marquee() {
     <div className="bus" ref={ref} aria-hidden="true">
       <div className="bus-band bus-lime">
         <div className="bus-track">
-          <Words words={marquee.bus} mark={<ChipMark />} />
-          <Words words={marquee.bus} mark={<ChipMark />} />
+          <Words words={BUS} mark={<ChipMark />} />
+          <Words words={BUS} mark={<ChipMark />} />
         </div>
       </div>
       <div className="bus-band bus-dark">
         <div className="bus-track">
-          <Words words={marquee.telemetry} mark={<span className="bus-sep">{"//"}</span>} />
-          <Words words={marquee.telemetry} mark={<span className="bus-sep">{"//"}</span>} />
+          <Words words={portfolio.highlights} mark={<span className="bus-sep">{"//"}</span>} />
+          <Words words={portfolio.highlights} mark={<span className="bus-sep">{"//"}</span>} />
         </div>
       </div>
     </div>
