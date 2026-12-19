@@ -1,112 +1,61 @@
 /**
- * The interface's own words: section labels, buttons, the boot screen, the code window and the
- * device panel. Facts about the person live in portfolio.json; this file only dresses them.
- * In `heading`s, wrap a word in *stars* to light it up in lime.
+ * The interface's own words: section titles, their blue sub-lines and the buttons. Facts about the
+ * person live in portfolio.json; this file only dresses them.
  */
 import { portfolio } from "./index";
 
-const { profile, meta } = portfolio;
+const { profile, meta, education } = portfolio;
 const year = meta.updated.slice(-4);
 
-/** Top-bar links. Sections without their own link light up the nearest one before them. */
+/** Top-bar links, in page order. */
 export const nav = [
-  { id: "about", label: "Giới thiệu" },
+  { id: "top", label: "Trang chủ" },
   { id: "work", label: "Dự án" },
-  { id: "expertise", label: "Kỹ năng" },
+  { id: "about", label: "Giới thiệu" },
   { id: "experience", label: "Kinh nghiệm" },
+  { id: "expertise", label: "Kỹ năng" },
+  { id: "education", label: "Học vấn" },
   { id: "notes", label: "Ghi chép" },
   { id: "contact", label: "Liên hệ" },
 ];
-/** Every section in page order, so the top bar knows which link a section belongs to. */
-export const sectionOrder = ["top", "about", "work", "expertise", "experience", "education", "notes", "contact"];
+/** Every section in page order; one without its own link lights up the nearest link before it. */
+export const sectionOrder = ["top", "work", "about", "experience", "expertise", "education", "awards", "notes", "contact"];
 
 export const chrome = {
   menu: "Menu",
   close: "Đóng",
   backToTop: "Lên đầu trang",
   skipLink: "Bỏ qua, tới nội dung chính",
-};
-
-export const boot = {
-  title: "NOX-BIOS v4.0",
-  copyright: `(C) ${year} ${profile.name.toUpperCase()}`,
-  checks: [
-    ["CPU0", "ESP32-S3 · nRF52840"],
-    ["Bảo mật", "mTLS · PKI · FIDO2"],
-    ["Vi mạch", "FreePDK45 · FPGA"],
-    ["AI", "RAG · LangGraph"],
-    ["Mount", "/portfolio"],
-  ] as [string, string][],
-  loading: "Đang khởi động",
-  ready: "Khởi động xong — xin chào!",
-  skip: "Nhấn phím bất kỳ để bỏ qua",
+  navLabel: "Mục lục",
+  /** Said of a profile whose link isn't in portfolio.json yet. */
+  pending: "đang cập nhật",
 };
 
 export const hero = {
-  kicker: `Portfolio · ${year}`,
-  tag: `<${profile.monogram} />`,
-  hello: `Xin chào, mình là ${profile.nickname} —`,
-  actions: { work: "Xem dự án", github: "GitHub", cv: "Tải CV", contact: "Liên hệ" },
-  stackLabel: "Công nghệ chính",
-};
-
-/** The editor window in the hero: the shape of the smart-home gateway's firmware. */
-export const code = {
-  file: "gateway.c",
-  meta: "ESP-IDF · C",
-  source: `#include "esp_now.h"
-#include "mqtt_client.h"
-
-void on_recv(const esp_now_recv_info_t *src,
-             const uint8_t *msg, int len) {
-  if (!hmac_ok(msg, len)) return;  // forged
-  esp_mqtt_client_publish(mqtt, "home/living",
-      (char *)msg, len, 1, 0);
-}
-
-void app_main(void) {
-  mqtt = mqtt_mtls_start("mqtts://hub:8883",
-      dev_cert, dev_key);
-  esp_now_register_recv_cb(on_recv);
-}`,
-};
-
-/** The live panel under the code window. Uptime and pulse tick on their own. */
-export const device = {
-  title: "Trạng thái thiết bị",
-  rows: [
-    { key: "Bo mạch", value: "ESP32-S3 · 4.3B-BOX" },
-    { key: "RTOS", value: "FreeRTOS · ESP-IDF" },
-    { key: "Kết nối", value: "MQTT/mTLS · HMAC" },
-    { key: "Node", value: "phòng khách · camera" },
-    { key: "Tác vụ", value: "gateway_task [RUNNING]" },
-  ],
-  uptime: "Uptime",
-  pulse: "Nhịp tim",
-  /** Seconds already on the uptime clock when the page loads. */
-  uptimeStart: 252,
-  bpm: 72,
+  actions: { work: "Xem dự án", cv: "Tải CV", contact: "Liên hệ" },
+  links: "Mạng xã hội",
 };
 
 export const sections = {
-  about: {
-    index: "01",
-    label: "Giới thiệu",
-    heading: "Thế mạnh của mình là nối các tầng với *nhau.*",
-    strengths: "Bốn thế mạnh",
-    evidence: "Bằng chứng",
-    matrixMeta: "Dự án × tầng",
-    coverage: "tầng",
-  },
   work: {
-    index: "02",
-    label: "Dự án nổi bật",
-    heading: "Từ *silicon* đến *người dùng.*",
-    count: (n: number) => `${String(n).padStart(2, "0")} dự án`,
+    title: "Dự án nổi bật",
+    sub: "Từ silicon đến người dùng",
+    count: (n: number) => `${n} dự án`,
     filter: "Lọc theo hướng",
     all: "Tất cả",
     focusSkills: "Kỹ năng nhấn mạnh",
-    spec: "Chi tiết",
+    /** The label on a card's cover, by the project's `kind`. */
+    kinds: {
+      thesis: "Đồ án",
+      work: "Doanh nghiệp",
+      program: "Chương trình",
+      research: "Nghiên cứu",
+      course: "Môn học",
+      hardware: "Phần cứng",
+      personal: "Cá nhân",
+    } as Record<string, string>,
+    open: "Xem chi tiết",
+    close: "Đóng",
     role: "Vai trò",
     context: "Bối cảnh",
     problem: "Bài toán",
@@ -117,14 +66,28 @@ export const sections = {
     stack: "Công nghệ",
     tools: "Môi trường",
     links: "Liên kết",
-    signal: "Luồng tín hiệu",
+    path: "Luồng hoạt động",
     inProgress: "Đang phát triển",
     inProgressNote: "Đang làm dở hoặc mới ở mức nghiên cứu",
   },
+  about: {
+    title: "Giới thiệu",
+    sub: "Thế mạnh của mình là nối các tầng với nhau",
+    links: { work: "Xem các dự án", contact: "Liên hệ với mình" },
+    highlights: "Điểm nổi bật",
+    strengths: "Bốn thế mạnh",
+    evidence: "Bằng chứng",
+  },
+  experience: {
+    title: "Kinh nghiệm",
+    sub: "Một năm, ba chặng đường",
+    project: "Dự án",
+    stack: "Công nghệ",
+  },
   expertise: {
-    index: "03",
-    label: "Kỹ năng",
-    heading: "Mỗi kỹ năng đều có *dự án* làm bằng chứng.",
+    title: "Kỹ năng",
+    sub: "Mỗi kỹ năng đều có dự án làm bằng chứng",
+    core: "Công nghệ chính",
     usedIn: "Đã dùng ở",
     learning: "Đang học",
     languages: "Ngoại ngữ",
@@ -132,79 +95,40 @@ export const sections = {
     table: "Bảng kỹ năng đầy đủ",
     tableCols: ["Nhóm", "Công nghệ", "Đã dùng ở"],
   },
-  experience: {
-    index: "04",
-    label: "Kinh nghiệm",
-    heading: "Một năm, ba bản *nâng cấp.*",
-    count: (n: number) => `${n} vị trí · 2026`,
-    project: "Dự án",
-  },
   education: {
-    index: "05",
-    label: "Học vấn & giải thưởng",
-    heading: "Hai năm liền đạt giải *NCKH* cấp Học viện.",
-    awards: "Chứng chỉ và giải thưởng",
-    courses: "Khóa học khác",
+    title: "Học vấn",
+    sub: education.map((e) => e.degree).join(" · "),
+    points: "Điểm nổi bật",
+  },
+  awards: {
+    title: "Chứng chỉ & giải thưởng",
+    sub: "Hai năm liền đạt giải NCKH cấp Học viện",
+    award: "Giải thưởng",
+    certificate: "Chứng chỉ",
+    course: "Khóa học",
   },
   notes: {
-    index: "06",
-    label: "Ghi chép",
-    heading: "Học đến đâu, *viết lại* đến đó.",
+    title: "Ghi chép",
+    sub: "Học đến đâu, viết lại đến đó",
     docs: "Tài liệu tự học",
-    docsPath: "~/tai-lieu",
     channels: "Nội dung số",
     hobbies: "Ngoài giờ",
+    open: (name: string) => `Mở ${name}`,
   },
   contact: {
-    index: "07",
-    label: "Liên hệ",
-    heading: "Cần người đi trọn chuỗi, từ *bo mạch* đến *người dùng?*",
-    meta: "Kênh đã mở",
+    title: "Liên hệ",
+    sub: "Cần người đi trọn chuỗi, từ bo mạch đến người dùng?",
     emailPending: "Email đang được cập nhật",
+    socials: "Tìm mình trên",
     copy: "Sao chép",
     copied: "Đã chép",
+    roles: "Bạn đang tìm vị trí nào?",
+    rolesNote: "Chọn một hướng, các dự án hợp nhất sẽ được xếp lên đầu.",
   },
 };
 
 export const footer = {
   credit: `© ${year} ${profile.displayName}`,
-  made: "Thiết kế & hàn mạch tại Việt Nam",
-  status: "Mọi hệ thống ổn định",
+  made: "Thiết kế & phát triển tại Việt Nam",
   updated: `Cập nhật ${meta.updated}`,
-};
-
-/** The terminal in the contact section. Its answers are built from portfolio.json. */
-export const terminal = {
-  user: "guest",
-  host: "nox",
-  greeting: ["NOX-SHELL 4.0 — kênh bảo mật đã mở.", "Gõ `help` để xem các lệnh."],
-  label: "Lệnh terminal",
-  output: "Kết quả terminal",
-  commands: [
-    ["help", "liệt kê các lệnh"],
-    ["whoami", "ai ở đầu dây bên kia"],
-    ["about", "giới thiệu ngắn"],
-    ["projects", "các dự án đã làm"],
-    ["skills", "sáu tầng kỹ năng"],
-    ["exp", "kinh nghiệm làm việc"],
-    ["awards", "giải thưởng"],
-    ["ls", "tài liệu tự học"],
-    ["contact", "cách liên hệ"],
-    ["clear", "xóa màn hình"],
-  ] as [string, string][],
-  quick: ["help", "whoami", "projects", "contact"],
-  available: "Các lệnh:",
-  notFound: (cmd: string) => `không tìm thấy lệnh: ${cmd}. Gõ 'help'.`,
-  copied: "✓ Đã sao chép vào clipboard.",
-  noEmail: "Email đang được cập nhật — tạm thời hãy xem LinkedIn/GitHub khi có.",
-  noLink: (name: string) => `${name}: chưa có liên kết.`,
-  unknownLink: (name: string, list: string) => `open: không có liên kết '${name}'. Thử: ${list}.`,
-  opening: (name: string) => `Đang mở ${name}…`,
-  denied: "Từ chối truy cập. Thử hay đấy, người lạ.",
-  noFile: (name: string) => `cat: ${name || "?"}: không có tệp này`,
-  cd: "Không cần — mọi thứ nằm trên một trang. Cứ cuộn xuống.",
-  sudo: ["[sudo] mật khẩu cho guest: ********", "Đã cấp quyền. Bước tiếp theo: gõ `contact`."],
-  exit: "Không có lối ra. Chỉ có cuộn trang.",
-  rm: "rm: từ chối — thân máy này đang chịu lực.",
-  hello: "Xin chào! Gõ `help` để xem quanh đây.",
 };

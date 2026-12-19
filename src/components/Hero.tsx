@@ -1,144 +1,105 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import { has, portfolio } from "@/content";
 import { hero } from "@/content/ui";
-import { decodeText } from "@/lib/decode";
 import { useFocus } from "@/lib/focus";
-import { prefersReducedMotion } from "@/lib/motion";
-import { CodeWindow } from "./CodeWindow";
-import { CyborgEye } from "./CyborgEye";
-import { DeviceStatus } from "./DeviceStatus";
-import { external, Icon, type IconName } from "./Icon";
+import { external, Icon } from "./Icon";
 import { LocalClock } from "./LocalClock";
-import { useBoot } from "./Providers";
-import { XrayName } from "./XrayName";
+import { SignalMesh } from "./SignalMesh";
+import { SocialLinks } from "./SocialLinks";
 
 const { profile, contact } = portfolio;
 
-type Action = { label: string; href: string; icon?: IconName };
-
-/** Buttons in the order they show; the first is the lime one. Empty links never render. */
-const actions: Action[] = [
-  has(contact.github) ? { label: hero.actions.github, href: contact.github, icon: "github" } : null,
-  { label: hero.actions.work, href: "#work" },
-  has(contact.cvVi) ? { label: hero.actions.cv, href: contact.cvVi, icon: "file" } : null,
-  { label: hero.actions.contact, href: "#contact" },
-].filter((a): a is Action => a !== null);
+/** The hero fades in piece by piece, each a beat after the one before. */
+const beat = (n: number) => ({ "--d": `${n * 80}ms` }) as CSSProperties;
 
 /**
- * The first screen. Left: who and what, with the name decoding in; right: the firmware window,
- * the live device panel and the core stack. Everything waits for the boot screen, then plays in
- * order — mono labels decode, the name scans, the code types itself. With ?focus=… in the URL the
- * headline switches to that role's.
+ * The first screen, centred over a small live signal mesh: the portrait (or the NOX monogram until
+ * there is one) sending out slow rings like the mesh's main hub, the name, what the person does
+ * (the part after "·" in blue), their profiles, a short intro and two buttons. With ?focus=… in the
+ * URL the role line switches to that role's.
  */
 export function Hero() {
-  const { booted } = useBoot();
   const focus = useFocus();
-  const [play, setPlay] = useState(false);
-  const ref = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    if (!booted) return;
-    const root = ref.current;
-    if (!root) return;
-    const stops: (() => void)[] = [];
-    const timer = setTimeout(() => {
-      setPlay(true);
-      root.querySelectorAll<HTMLElement>(".reveal").forEach((el, i) => {
-        el.style.setProperty("--d", `${i * 80}ms`);
-        el.setAttribute("data-in", "");
-      });
-      if (prefersReducedMotion()) return;
-      root.querySelectorAll("[data-decode]").forEach((el, i) => {
-        stops.push(decodeText(el, { delay: 140 + i * 120 }));
-      });
-    }, 60);
-    return () => {
-      clearTimeout(timer);
-      stops.forEach((stop) => stop());
-    };
-  }, [booted]);
-
-  const roles = (focus?.headline ?? profile.headline).split(" · ");
+  const [role, ...rest] = (focus?.headline ?? profile.headline).split(" · ");
 
   return (
-    <section className="hero" id="top" ref={ref} aria-label={profile.displayName}>
-      <div className="hero-meta">
-        <p className="reveal" data-decode>
-          {hero.kicker}
-        </p>
-        <p className="status-pill reveal">
-          <span className="led" aria-hidden="true" />
-          <span data-decode>{profile.status}</span>
-        </p>
-      </div>
-
-      <div className="hero-grid">
-        <div className="hero-main">
-          <p className="hello reveal">
+    <section className="hero" id="top" aria-labelledby="hero-name">
+      <SignalMesh />
+      <div className="hero-inner">
+        <div className="avatar-wrap reveal" style={beat(0)}>
+          <span className="pulses" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
+          <span className="avatar">
             {has(profile.avatar) ? (
-              <Image className="avatar" src={profile.avatar} alt="" width={46} height={46} priority />
+              <Image
+                src={profile.avatar}
+                alt={profile.name}
+                width={120}
+                height={120}
+                loading="eager"
+                fetchPriority="high"
+              />
             ) : (
-              <CyborgEye />
-            )}
-            <span className="hello-tag" data-decode>
-              {hero.tag}
-            </span>
-            <span className="hello-text" data-decode>
-              {hero.hello}
-            </span>
-          </p>
-
-          <XrayName lines={profile.nameLines} play={play} />
-
-          <p className="roles reveal">
-            {roles.map((role) => (
-              <span key={role} className="role">
-                {role}
+              <span className="monogram" aria-hidden="true">
+                {profile.monogram}
               </span>
-            ))}
-          </p>
-          <span className="rule reveal" aria-hidden="true" />
-          <p className="intro reveal">
-            {profile.tagline} {profile.summary}
-          </p>
+            )}
+          </span>
+        </div>
 
-          <div className="cta reveal">
-            {actions.map((a, i) => (
-              <a
-                key={a.label}
-                className={i === 0 ? "btn btn-primary" : "btn"}
-                href={a.href}
-                data-magnetic="0.18"
-                {...external(a.href)}
-              >
-                {a.icon && <Icon name={a.icon} />}
-                <span>{a.label}</span>
-                <Icon name={a.href.startsWith("#") ? "arrowDown" : "arrow"} className="arrow" />
-              </a>
-            ))}
-          </div>
+        <h1 className="name reveal" id="hero-name" style={beat(1)}>
+          {profile.name}
+        </h1>
+        <p className="role reveal" style={beat(2)}>
+          {role}
+          {rest.length > 0 && (
+            <>
+              {" · "}
+              <span className="role-accent">{rest.join(" · ")}</span>
+            </>
+          )}
+        </p>
 
-          <p className="where reveal">
-            {profile.location} <span aria-hidden="true">·</span> <LocalClock timeZone={profile.timeZone} />{" "}
-            {profile.utc}
+        <div className="hero-links reveal" style={beat(3)}>
+          <SocialLinks label={hero.links} />
+          <p className="hero-meta">
+            <span className="chip">
+              <span className="dot" aria-hidden="true" />
+              {profile.status}
+            </span>
+            <span className="chip">
+              <Icon name="pin" />
+              {profile.location} · <LocalClock timeZone={profile.timeZone} /> ({profile.utc})
+            </span>
           </p>
         </div>
 
-        <div className="hero-side">
-          <div className="reveal">
-            <CodeWindow play={play} />
-          </div>
-          <div className="reveal">
-            <DeviceStatus />
-          </div>
-          <ul className="stack reveal" aria-label={hero.stackLabel}>
-            {profile.coreStack.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
+        <p className="intro reveal" style={beat(4)}>
+          {profile.tagline} {profile.summary}
+        </p>
+
+        <div className="cta reveal" style={beat(5)}>
+          <a className="btn btn-primary" href="#work">
+            {hero.actions.work}
+          </a>
+          {has(contact.cvVi) ? (
+            <a className="btn" href={contact.cvVi} {...external(contact.cvVi)}>
+              <Icon name="file" />
+              {hero.actions.cv}
+              <span className="btn-note">PDF</span>
+            </a>
+          ) : (
+            <a className="btn" href="#contact">
+              <Icon name="mail" />
+              {hero.actions.contact}
+            </a>
+          )}
         </div>
       </div>
     </section>

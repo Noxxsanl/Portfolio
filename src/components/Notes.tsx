@@ -1,96 +1,76 @@
 import type { CSSProperties } from "react";
 import { has, portfolio } from "@/content";
-import { sections, terminal } from "@/content/ui";
+import { sections } from "@/content/ui";
 import { external, Icon } from "./Icon";
 import { SectionHead } from "./SectionHead";
 
 const { docs, channels, hobbies } = portfolio;
 const t = sections.notes;
 
-/** Self-study write-ups as a directory listing, the content channels, and life off the bench. */
+/** Self-study write-ups as a grid of small cards, then the content channels beside life off the bench. */
 export function Notes() {
   return (
-    <section id="notes" aria-labelledby="notes-title">
-      <SectionHead
-        id="notes-title"
-        index={t.index}
-        label={t.label}
-        meta={`${docs.length} bộ tài liệu`}
-        heading={t.heading}
-      />
+    <section id="notes" className="band" aria-labelledby="notes-title">
+      <div className="wrap">
+        <SectionHead id="notes-title" title={t.title} sub={t.sub} />
 
-      <div className="notes-grid">
-        <div className="panel files reveal">
-          <div className="win-head">
-            <span className="dots" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </span>
-            <span className="win-title">{t.docsPath}</span>
-            <span className="win-meta" aria-hidden="true">
-              {t.docs}
-            </span>
-          </div>
-          <p className="files-cmd" aria-hidden="true">
-            <span className="t-prompt">
-              {terminal.user}@{terminal.host}:~$
-            </span>
-            ls -lh {t.docsPath}
-          </p>
-          <ul className="file-list" aria-label={t.docs}>
-            {docs.map((d) => (
-              <li key={d.title} className="file">
-                <span className="file-icon" aria-hidden="true" />
-                <span className="file-name">{d.title}</span>
-                <span className="file-size">{d.size}</span>
-                <span className="file-about">{d.about}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="channels">
-          <p className="sub-label reveal">
-            <span data-decode>{t.channels}</span>
-          </p>
-          {channels.map((c, i) => (
-            <article key={c.name} className="panel channel reveal" style={{ "--d": `${i * 110}ms` } as CSSProperties}>
-              <header className="channel-head">
-                <span className="channel-icon" aria-hidden="true">
-                  <Icon name="play" />
-                </span>
-                <h3>{c.name}</h3>
-                {c.handle && <span className="channel-handle">{c.handle}</span>}
-                {has(c.url) && (
-                  <a className="channel-link" href={c.url} {...external(c.url)} aria-label={`Mở ${c.name}`}>
-                    <Icon name="arrow" />
-                  </a>
-                )}
-              </header>
-              <p className="channel-about">{c.about}</p>
-              <ul className="topics">
-                {c.topics.map((topic) => (
-                  <li key={topic}>{topic}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
-      </div>
-
-      <div className="hobbies reveal">
-        <p className="sub-label">
-          <span data-decode>{t.hobbies}</span>
-        </p>
-        <ul>
-          {hobbies.map((h) => (
-            <li key={h.name}>
-              <b>{h.name}</b>
-              <span>{h.detail}</span>
+        <h3 className="sub-title reveal">{t.docs}</h3>
+        <ul className="doc-grid">
+          {docs.map((d, i) => (
+            <li key={d.title} className="doc reveal" style={{ "--d": `${(i % 4) * 70}ms` } as CSSProperties}>
+              <span className="doc-icon" aria-hidden="true">
+                <Icon name="book" />
+              </span>
+              <p className="doc-title">{d.title}</p>
+              <p className="doc-size">{d.size}</p>
+              <p className="doc-about">{d.about}</p>
             </li>
           ))}
         </ul>
+
+        <div className="notes-split">
+          <div>
+            <h3 className="sub-title reveal">{t.channels}</h3>
+            <div className="channel-list">
+              {channels.map((c, i) => (
+                <article key={c.name} className="card channel reveal" style={{ "--d": `${i * 90}ms` } as CSSProperties}>
+                  <header className="channel-head">
+                    <span className="channel-icon" aria-hidden="true">
+                      <Icon name="play" />
+                    </span>
+                    <div>
+                      <h4>{c.name}</h4>
+                      {c.handle && <p className="channel-handle">{c.handle}</p>}
+                    </div>
+                    {has(c.url) && (
+                      <a className="channel-link" href={c.url} {...external(c.url)} aria-label={t.open(c.name)}>
+                        <Icon name="arrow" />
+                      </a>
+                    )}
+                  </header>
+                  <p className="channel-about">{c.about}</p>
+                  <ul className="bullets">
+                    {c.topics.map((topic) => (
+                      <li key={topic}>{topic}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h3 className="sub-title reveal">{t.hobbies}</h3>
+            <ul className="hobby-list">
+              {hobbies.map((h, i) => (
+                <li key={h.name} className="hobby reveal" style={{ "--d": `${(i % 2) * 80}ms` } as CSSProperties}>
+                  <b>{h.name}</b>
+                  <span>{h.detail}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );

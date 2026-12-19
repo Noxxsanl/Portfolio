@@ -1,154 +1,101 @@
 import type { CSSProperties } from "react";
-import { portfolio, type SkillLayer } from "@/content";
+import { portfolio } from "@/content";
 import { sections } from "@/content/ui";
-import { pad } from "@/lib/text";
+import { Icon } from "./Icon";
 import { SectionHead } from "./SectionHead";
 
-const { skills } = portfolio;
+const { profile, skills } = portfolio;
 const t = sections.expertise;
 
-export function Expertise() {
-  const pins = skills.layers.reduce((n, c) => n + c.pins.length, 0);
-  return (
-    <section id="expertise" aria-labelledby="expertise-title">
-      <SectionHead
-        id="expertise-title"
-        index={t.index}
-        label={t.label}
-        meta={`${skills.layers.length} IC · ${pins} chân`}
-        heading={t.heading}
-      />
-
-      <div className="chips">
-        {skills.layers.map((chip, i) => (
-          <ChipPinout key={chip.part} chip={chip} index={i} />
-        ))}
-      </div>
-
-      <div className="skill-extra">
-        <div className="panel skill-card reveal">
-          <p className="sub-label">
-            <span className="led amber" aria-hidden="true" />
-            <span data-decode>{t.learning}</span>
-          </p>
-          <ul className="bullets">
-            {skills.learning.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-        </div>
-        <div className="panel skill-card reveal" style={{ "--d": "110ms" } as CSSProperties}>
-          <p className="sub-label">
-            <span data-decode>{t.languages}</span>
-          </p>
-          <ul className="bullets">
-            {skills.languages.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-          <p className="sub-label">
-            <span data-decode>{t.soft}</span>
-          </p>
-          <ul className="bullets">
-            {skills.soft.map((s) => (
-              <li key={s}>{s}</li>
-            ))}
-          </ul>
-        </div>
-      </div>
-
-      <details className="datasheet reveal">
-        <summary>
-          <span className="chev" aria-hidden="true">
-            ▸
-          </span>
-          {t.table}
-          <span className="datasheet-count">{skills.groups.length}</span>
-        </summary>
-        <div className="datasheet-scroll">
-          <table>
-            <thead>
-              <tr>
-                {t.tableCols.map((c) => (
-                  <th key={c} scope="col">
-                    {c}
-                  </th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {skills.groups.map((g, i) => (
-                <tr key={g.name}>
-                  <th scope="row">
-                    <span className="pin-no">{pad(i + 1)}</span>
-                    {g.name}
-                  </th>
-                  <td>{g.items}</td>
-                  <td>{g.usedIn}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </details>
-    </section>
-  );
-}
-
 /**
- * A layer of the stack drawn as a DIP chip's pinout: pins 1–4 down the left, 5–8 up the right,
- * each labelled with a skill, and under it where those skills were used. Hovering the chip powers
- * its pins up one after another.
+ * The core stack up top, then each skill group as a fold-out row (the first one open), the full
+ * table as a last row, and three small cards: learning now, languages, soft skills.
  */
-function ChipPinout({ chip, index }: { chip: SkillLayer; index: number }) {
-  const half = Math.ceil(chip.pins.length / 2);
-  const id = `chip-${chip.part}`;
+export function Expertise() {
   return (
-    <figure className="chip-wrap reveal" style={{ "--d": `${(index % 2) * 110}ms` } as CSSProperties}>
-      <article className="chip" style={{ "--rows": half } as CSSProperties} aria-labelledby={id}>
-        <div className="chip-body" aria-hidden="true">
-          <span className="chip-notch" />
-          <span className="chip-dot" />
-        </div>
-        <div className="chip-core">
-          <span className="chip-part" aria-hidden="true">
-            {chip.part}
-          </span>
-          <h3 className="chip-name" id={id}>
-            {chip.name.split(" / ").map((line) => (
-              <span key={line}>{line}</span>
+    <section id="expertise" className="band band-alt" aria-labelledby="expertise-title">
+      <div className="wrap narrow">
+        <SectionHead id="expertise-title" title={t.title} sub={t.sub} />
+
+        <div className="core reveal">
+          <p className="core-label">{t.core}</p>
+          <ul className="tags tags-blue">
+            {profile.coreStack.map((s) => (
+              <li key={s}>{s}</li>
             ))}
-          </h3>
-          <span className="chip-code" aria-hidden="true">
-            DIP-{chip.pins.length}
-          </span>
+          </ul>
         </div>
-        <ul className="chip-pins" role="list">
-          {chip.pins.map((pin, k) => {
-            const left = k < half;
-            // Like a real DIP package, numbering runs down the left side and back up the right.
-            const row = left ? k : chip.pins.length - 1 - k;
-            return (
-              <li
-                key={pin}
-                role="listitem"
-                className={left ? "pin pin-l" : "pin pin-r"}
-                style={{ "--row": row + 2, "--k": k } as CSSProperties}
-              >
-                <span className="pin-label">{pin}</span>
-                <span className="pin-lead" aria-hidden="true" />
-                <span className="pin-num" aria-hidden="true">
-                  {k + 1}
-                </span>
-              </li>
-            );
-          })}
-        </ul>
-      </article>
-      <figcaption className="chip-used">
-        <span>{t.usedIn}</span>
-        {chip.usedIn}
-      </figcaption>
-    </figure>
+
+        <div className="accordion reveal">
+          {skills.layers.map((layer, i) => (
+            <details key={layer.part} className="acc" open={i === 0}>
+              <summary>
+                <span className="acc-title">{layer.name}</span>
+                <span className="acc-count">{layer.pins.length}</span>
+                <Icon name="chevron" className="chev" />
+              </summary>
+              <div className="acc-body">
+                <ul className="tags">
+                  {layer.pins.map((pin) => (
+                    <li key={pin}>{pin}</li>
+                  ))}
+                </ul>
+                <p className="used">
+                  <span>{t.usedIn}:</span> {layer.usedIn}
+                </p>
+              </div>
+            </details>
+          ))}
+          <details className="acc">
+            <summary>
+              <span className="acc-title">{t.table}</span>
+              <span className="acc-count">{skills.groups.length}</span>
+              <Icon name="chevron" className="chev" />
+            </summary>
+            <div className="acc-body">
+              <div className="table-scroll">
+                <table>
+                  <thead>
+                    <tr>
+                      {t.tableCols.map((c) => (
+                        <th key={c} scope="col">
+                          {c}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {skills.groups.map((g) => (
+                      <tr key={g.name}>
+                        <th scope="row">{g.name}</th>
+                        <td>{g.items}</td>
+                        <td>{g.usedIn}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div className="skill-cards">
+          {[
+            { title: t.learning, items: skills.learning },
+            { title: t.languages, items: skills.languages },
+            { title: t.soft, items: skills.soft },
+          ].map((c, i) => (
+            <div key={c.title} className="card reveal" style={{ "--d": `${i * 90}ms` } as CSSProperties}>
+              <h3 className="card-title">{c.title}</h3>
+              <ul className="bullets">
+                {c.items.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   );
 }

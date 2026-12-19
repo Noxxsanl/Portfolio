@@ -23,7 +23,7 @@ export type Project = {
   subtitle?: string;
   /** Short label on the card's header strip (company, competition, thesis…). */
   badge: string;
-  /** thesis | work | program | research | course | hardware | personal — picks the LED colour. */
+  /** thesis | work | program | research | course | hardware | personal — picks the cover's colour and label. */
   kind: string;
   period?: string;
   status?: string;
@@ -33,9 +33,9 @@ export type Project = {
   tags: string[];
   stack: string[];
   tools?: string[];
-  /** The signal path drawn on the card, input → output (3–5 short stops). */
+  /** How it works, shown on the card as input → output (3–5 short stops). */
   flow: string[];
-  /** Pulses run both ways along the flow (data up, commands down). */
+  /** Data flows both ways along it (data up, commands down): shown with ⇄ instead of →. */
   duplex?: boolean;
   /** One or two sentences for the card. */
   summary: string;
@@ -46,6 +46,8 @@ export type Project = {
   results?: string[];
   note?: string;
   links?: Link[];
+  /** A photo in /public for the card's cover, e.g. "/projects/hrgenie.jpg". Empty = a drawn cover. */
+  cover?: string;
   /** Featured projects take the full width of the grid. */
   featured?: boolean;
 };
@@ -105,16 +107,23 @@ export type Portfolio = {
     location: string;
     timeZone: string;
     utc: string;
-    /** A photo in /public, e.g. "/me.jpg". Empty = the cyborg eye. */
+    /** A photo in /public, e.g. "/me.jpg". Empty = the first letter of the nickname. */
     avatar: string;
     coreStack: string[];
     facts: Fact[];
   };
-  /** Empty strings are simply not shown. */
+  /**
+   * Full URLs. An empty email, website, CV or work mode is simply not shown; an empty social profile
+   * (linkedin … facebook) still shows its icon, greyed out as "đang cập nhật".
+   */
   contact: {
     email: string;
-    github: string;
     linkedin: string;
+    github: string;
+    instagram: string;
+    youtube: string;
+    tiktok: string;
+    facebook: string;
     website: string;
     cvVi: string;
     cvEn: string;
@@ -132,7 +141,6 @@ export type Portfolio = {
   };
   experience: Job[];
   projects: Project[];
-  smallProjects: string[];
   inProgress: InProgress[];
   education: Education[];
   awards: Award[];

@@ -5,15 +5,13 @@ const { columns, rows, title, caption } = portfolio.layers;
 
 /**
  * Projects × the six layers of an electronic product, silicon on the left, the user on the right.
- * Each lit LED is a layer the project touches, and a trace runs between a row's outermost lit
- * LEDs, so the span of a project reads at a glance. Hover a row or a column header to trace it.
+ * Each filled dot is a layer the project touches, and a line joins a row's outermost dots, so the
+ * span of a project reads at a glance.
  */
 export function LayerMatrix() {
   return (
     <figure className="matrix reveal">
-      <figcaption className="sub-label">
-        <span data-decode>{title}</span>
-      </figcaption>
+      <figcaption className="sub-title">{title}</figcaption>
       <div className="mx" role="table" aria-label={title}>
         <div className="mx-row mx-head" role="row">
           <span className="mx-label" role="columnheader">

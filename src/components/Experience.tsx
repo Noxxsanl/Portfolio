@@ -1,63 +1,53 @@
 import { portfolio } from "@/content";
 import { sections } from "@/content/ui";
+import { Icon } from "./Icon";
 import { SectionHead } from "./SectionHead";
-import { SignalLog } from "./SignalLog";
 
 const t = sections.experience;
 
-/** Work history as a firmware changelog: newest release on top, a signal running down the rail. */
+/** Work history, newest first: one card per job along a blue line, the role in blue, dates on the right. */
 export function Experience() {
-  const jobs = portfolio.experience;
   return (
-    <section id="experience" aria-labelledby="experience-title">
-      <SectionHead
-        id="experience-title"
-        index={t.index}
-        label={t.label}
-        meta={t.count(jobs.length)}
-        heading={t.heading}
-      />
-      <SignalLog>
-        {jobs.map((e, i) => (
-          <li key={e.id} id={`x-${e.id}`} className="log-entry reveal">
-            <div className="log-meta">
-              <span className="log-ver">v{jobs.length - i}.0</span>
-              <span className="log-period">{e.period}</span>
-            </div>
-            <span className="log-node" aria-hidden="true" />
-            <div className="log-body">
-              <h3 className="log-role">{e.role}</h3>
-              <p className="log-org">
-                {e.org}
-                {e.orgFull && <span className="log-org-full">{e.orgFull}</span>}
-              </p>
-              {e.project && (
-                <p className="log-project">
-                  <span>{t.project}</span>
-                  {e.project}
+    <section id="experience" className="band" aria-labelledby="experience-title">
+      <div className="wrap">
+        <SectionHead id="experience-title" title={t.title} sub={t.sub} />
+        <ol className="timeline">
+          {portfolio.experience.map((e) => (
+            <li key={e.id} id={`x-${e.id}`} className="job reveal">
+              <article className="job-card">
+                <header className="job-head">
+                  <h3 className="job-role">{e.role}</h3>
+                  <p className="job-period">
+                    <Icon name="calendar" />
+                    {e.period}
+                  </p>
+                </header>
+                <p className="job-org">
+                  {e.org}
+                  {e.orgFull && <span>{e.orgFull}</span>}
                 </p>
-              )}
-              <ul className="points">
-                {e.points.map((pt) => (
-                  <li key={pt}>{pt}</li>
-                ))}
-              </ul>
-              {e.context && <p className="log-context">{e.context}</p>}
-              {e.note && (
-                <p className="log-note">
-                  <span className="led amber" aria-hidden="true" />
-                  {e.note}
-                </p>
-              )}
-              <ul className="tags" aria-label="Công nghệ">
-                {e.stack.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
-      </SignalLog>
+                {e.project && (
+                  <p className="job-project">
+                    <span>{t.project}:</span> {e.project}
+                  </p>
+                )}
+                <ul className="bullets">
+                  {e.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+                {e.context && <p className="callout">{e.context}</p>}
+                {e.note && <p className="callout callout-note">{e.note}</p>}
+                <ul className="tags" aria-label={t.stack}>
+                  {e.stack.map((s) => (
+                    <li key={s}>{s}</li>
+                  ))}
+                </ul>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }

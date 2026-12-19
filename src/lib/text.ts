@@ -1,4 +1,4 @@
-/** "Đang thực hiện" → "dang-thuc-hien": ASCII ids for CSS hooks and terminal commands. */
+/** "Đang thực hiện" → "dang-thuc-hien": ASCII ids for CSS hooks. */
 export function slug(text: string) {
   return text
     .normalize("NFD")
